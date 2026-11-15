@@ -42,6 +42,20 @@ npm run typecheck
 └─ package.json
 ```
 
+## 仓库里还有一份协作者搭的脚手架
+
+仓库最初由协作者用 `create-docusaurus` 起了个雏形（提交「基础结构构建」「更改结构」），合并时全部保留，只是不上线：
+
+| 保留的东西 | 位置 | 为什么不上线 |
+| --- | --- | --- |
+| 示例文档 | `docs/intro.mdx`、`docs/tutorial-basics/`、`docs/tutorial-extras/` | 与本站 `docs/intro.md` 撞同一个文档 id，且是模板内容；已在 `docusaurus.config.ts` 的 `docs.exclude` 里排除 |
+| 原始首页 | `src/pages/_scaffold/{index.js,index.module.css,markdown-page.mdx}` | 会和 `src/pages/index.tsx` 抢 `/` 路由；`_` 开头的目录 Docusaurus 不参与构建 |
+| 原始配置 | `docusaurus.config.js`、`sidebars.js` | Docusaurus 优先读 `.ts`，这两个不会被加载，留作参考 |
+| 博客示例 | `blog/` | 配置里 `blog: false` |
+| IDEA 设置 | `.idea/` | 协作者的编辑器配置，原样保留 |
+
+想恢复模板文档：删掉 `docs.exclude` 里的对应项，并在 `sidebars.ts` 里手动加入即可（注意先给 `docs/intro.mdx` 换个文件名或 id）。
+
 ## 改内容的地方
 
 - **加文档**：在 `docs/` 下新建 `.md`，然后在 `sidebars.ts` 里把 id 加进 `mainSidebar`。

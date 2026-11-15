@@ -37,6 +37,9 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           showLastUpdateTime: false,
+          // 协作者最初搭的脚手架示例（create-docusaurus 模板）留在仓库里但不上线，
+          // 其中 docs/intro.mdx 与本站的 docs/intro.md 会撞同一个文档 id。
+          exclude: ['**/tutorial-basics/**', '**/tutorial-extras/**', '**/intro.mdx'],
         },
         blog: false,
         theme: {
