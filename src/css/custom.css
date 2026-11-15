@@ -1,0 +1,79 @@
+/**
+ * 任何 CSS 都可以写在这里，它会覆盖 Infima 的默认变量。
+ * Tailwind v4 只引入 theme + utilities（不引入 preflight），
+ * 避免把 Infima 的基础样式重置掉。
+ */
+
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+/* utilities 不放进 layer：Infima 在开发模式下未分层，放进 layer 会永远输给它 */
+@import "tailwindcss/utilities.css";
+
+/* Docusaurus 把暗色模式挂在 <html data-theme="dark">，覆盖 Tailwind 默认的 media 查询 */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* 显式声明扫描范围，避免自动探测遗漏 docs/ 与 src/pages/ */
+@source "../../docs";
+@source "../pages";
+@source "../components";
+
+:root {
+  --ifm-color-primary: #2563eb;
+  --ifm-color-primary-dark: #1d4ed8;
+  --ifm-color-primary-darker: #1e40af;
+  --ifm-color-primary-darkest: #1e3a8a;
+  --ifm-color-primary-light: #3b82f6;
+  --ifm-color-primary-lighter: #60a5fa;
+  --ifm-color-primary-lightest: #93c5fd;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #60a5fa;
+  --ifm-color-primary-dark: #3b82f6;
+  --ifm-color-primary-darker: #2563eb;
+  --ifm-color-primary-darkest: #1d4ed8;
+  --ifm-color-primary-light: #93c5fd;
+  --ifm-color-primary-lighter: #bfdbfe;
+  --ifm-color-primary-lightest: #dbeafe;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.1);
+}
+
+.navbar {
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='dark'] .navbar {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.footer {
+  --ifm-footer-background-color: #0b1120;
+}
+
+/* 侧边栏徽章：纯 CSS ::after，与 docs.inectar.cn 的做法一致 */
+.sidebar-badge-vip::after {
+  content: 'Premium';
+  margin-left: 0.4rem;
+  padding: 0 0.35rem;
+  border-radius: 0.35rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #8a6100;
+  background: #f6ca27;
+  vertical-align: middle;
+}
+
+.sidebar-badge-wip::after {
+  content: '画饼';
+  margin-left: 0.4rem;
+  padding: 0 0.35rem;
+  border-radius: 0.35rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fff;
+  background: #64748b;
+  vertical-align: middle;
+}
