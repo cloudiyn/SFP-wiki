@@ -165,7 +165,26 @@ npx docusaurus swizzle @docusaurus/theme-classic Footer --wrap --typescript
 
 **服务器掠影（首页滚动图）**：图片在 `static/img/gallery/`，列表写在 `src/pages/index.tsx` 顶部的 `gallery` 数组里（src / alt / caption）。横向无限滚动靠 CSS 实现：`.sfp-marquee-track` 把同一组图渲染两遍，`@keyframes sfp-marquee` 位移 `-50%`；每张图用 `margin-right` 而不是 `gap`，这样两遍之间没有半个间距，循环才看不出接缝。鼠标悬停暂停，`prefers-reduced-motion` 下不滚动，两端用 `mask-image` 渐隐。
 
-换图时保持 16:9（368×207 会裁切），建议长边 ≤ 1600px 并存成 WebP，四张合计几百 KB 即可。
+换图时保持 16:9（368×207 会裁切），建议长边 ≤ 1600px 并存成 WebP，四张合计几百 KB 即可。右下角有「暂停滚动 / 继续滚动」按钮（`aria-pressed` + `.is-paused`），键盘也能停，满足 WCAG 2.2.2。
+
+## 可访问性与可读性
+
+2026-11 用 playwright-core 驱动本机 Edge，在 1440 / 390 两个宽度、明暗两套主题下逐页量过对比度与点击区域。下面这些是量出来并已修掉的点，改样式时别再退回去：
+
+| 位置 | 之前 | 现在 |
+| --- | --- | --- |
+| 导航搜索 placeholder / `ctrl K` 提示 | `#bec3c9` 压 `#ebedf0`，1.48:1 | `#475569`（浅色）/ `#cbd5e1`（暗色），≥ 6:1 |
+| 键盘焦点环 | 浏览器默认 `auto 1px` 黑框，暗色下看不见 | `:focus-visible` 2px `--ifm-color-primary`，offset 2px |
+| 首页三张卡 CTA | 底边 860 / 916 / 939px 不齐 | 卡片 `flex flex-col` + 按钮 `mt-auto`，三卡底边对齐 |
+| 滚动图 | 只有 `:hover` 暂停 | 「暂停滚动 / 继续滚动」按钮（`aria-pressed`）+ `.is-paused` 类 |
+| 移动端汉堡 / 搜索 | 30×30 / 44×32 | 均 ≥ 44×44（`@media (max-width: 996px)`） |
+| 正文行宽 | 823px（约 40 汉字/行） | 47rem ≈ 752px（`.theme-doc-markdown`） |
+| 正文字体 | 只有 `system-ui`，中文逐系统变化 | 显式 CJK 栈（PingFang SC / Hiragino Sans GB / Microsoft YaHei / Noto Sans SC） |
+| 手册大按钮（暗色） | 说明文字 `#eff6ff` 压 indigo-500，约 3.9:1 | 渐变改 `indigo-600` |
+| 首页标题区（暗色） | 渐变收在 slate-900，与页面 slate-950 有接缝 | `dark:to-slate-950`，两端同色 |
+| 卡片 / 按钮图标 | 装饰性 svg 会被读屏念出来 | 加 `aria-hidden` + `focusable="false"`（外链图标保留 `aria-label`） |
+
+首页标题下方还有一个搜索框，直接 `GET /search/?q=…`；搜索插件从 `URLSearchParams` 读 `q`（`useSearchQuery.js` 的 `SEARCH_PARAM_QUERY`），所以不需要额外 JS。
 
 ## 改内容的地方
 
@@ -214,3 +233,11 @@ npx docusaurus swizzle @docusaurus/theme-classic Footer --wrap --typescript
 
 9. **页脚要加内容只能 swizzle**
    `themeConfig.footer` 只支持列与一行 `copyright` 文本，塞不了链接或图片，所以用 `swizzle ... Footer --wrap` 包一层再追加。
+
+10. **搜索插件的 class 名带哈希**
+   `ctrl K` 提示的类是 `searchHint_iIMx` 这种每次构建都变的名字，写死类名下次构建就失效。
+   处理：CSS 用属性选择器 `[class*='searchHint']`。
+
+11. **无缝滚动不能用 `gap`**
+   `gap` 只作用于同一容器内相邻项，两遍拼接处的间距会少一半，动画到 `-50%` 时看得见跳一下。
+   处理：每项用 `margin-right`，`.sfp-marquee-track` 不设 `gap`。

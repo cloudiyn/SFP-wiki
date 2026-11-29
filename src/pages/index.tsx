@@ -68,16 +68,17 @@ const gallery = [
 export default function Home(): React.ReactElement {
   const {siteConfig} = useDocusaurusContext();
   const baseUrl = useBaseUrl('/');
+  const [paused, setPaused] = React.useState(false);
 
   return (
     <Layout title="首页" description={siteConfig.tagline}>
       <div className="bg-white dark:bg-slate-950">
-        <section className="relative overflow-hidden bg-linear-to-b from-slate-50 via-white to-white dark:from-slate-950 dark:via-slate-900 dark:to-slate-900">
+        <section className="relative overflow-hidden bg-linear-to-b from-slate-50 via-white to-white dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
           <div
             aria-hidden
             className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[52rem] -translate-x-1/2 rounded-full bg-blue-400/20 blur-3xl dark:bg-blue-500/10"
           />
-          <div className="relative mx-auto max-w-5xl px-6 py-24 text-center sm:py-28">
+          <div className="relative mx-auto max-w-5xl px-6 py-20 text-center sm:py-24">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/70 px-4 py-1.5 text-xs font-medium text-blue-700 shadow-sm dark:border-blue-900 dark:bg-slate-900/70 dark:text-blue-300">
               <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
               Wiki 已上线
@@ -88,6 +89,36 @@ export default function Home(): React.ReactElement {
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">
               友好、公平、有活力的 MC 生存冒险社区。下面是三个独立的文档板块，按你需要的那一个进去看。
             </p>
+            <form
+              role="search"
+              action={useBaseUrl('/search/')}
+              method="get"
+              className="mx-auto mt-8 flex max-w-xl items-center gap-2 rounded-full border border-slate-200 bg-white p-1.5 shadow-sm transition focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900">
+              <svg
+                aria-hidden
+                focusable="false"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                className="ml-3 h-5 w-5 shrink-0 text-slate-400">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                type="search"
+                name="q"
+                aria-label="搜索文档"
+                placeholder="搜索：假人、传送、登录……"
+                className="min-w-0 flex-1 border-0 bg-transparent px-2 py-2 text-base text-slate-900 outline-none placeholder:text-slate-500 dark:text-slate-100 dark:placeholder:text-slate-400"
+              />
+              <button
+                type="submit"
+                className="rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-700">
+                搜索
+              </button>
+            </form>
           </div>
         </section>
 
@@ -100,6 +131,8 @@ export default function Home(): React.ReactElement {
                 <div
                   className={`mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-linear-to-br ${s.accent} text-white shadow-md`}>
                   <svg
+                    aria-hidden
+                    focusable="false"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -112,20 +145,20 @@ export default function Home(): React.ReactElement {
                 </div>
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">{s.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{s.desc}</p>
-                <ul className="mt-5 space-y-2 text-sm">
+                <ul className="mt-5 mb-6 space-y-2 text-sm">
                   {s.links.map((l) => (
                     <li key={l.to}>
                       <Link
                         to={l.to}
                         className="text-slate-700! hover:text-blue-600! hover:no-underline! dark:text-slate-300! dark:hover:text-blue-400!">
-                        · {l.label}
+                        {l.label}
                       </Link>
                     </li>
                   ))}
                 </ul>
                 <Link
                   to={s.to}
-                  className="mt-6 inline-flex items-center gap-2 self-start rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white! shadow-md shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700 hover:no-underline!">
+                  className="mt-auto inline-flex items-center gap-2 self-start rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white! shadow-md shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700 hover:no-underline!">
                   {s.cta}
                   <span aria-hidden>→</span>
                 </Link>
@@ -193,7 +226,7 @@ mc.u616150.nyat.app`}</code>
             </p>
           </div>
           <div className="sfp-marquee mt-10 overflow-hidden">
-            <div className="sfp-marquee-track">
+            <div className={`sfp-marquee-track${paused ? ' is-paused' : ''}`}>
               {[...gallery, ...gallery].map((g, i) => (
                 <figure key={g.src + i} className="mr-6 w-[368px] shrink-0">
                   <img
@@ -208,6 +241,27 @@ mc.u616150.nyat.app`}</code>
                 </figure>
               ))}
             </div>
+          </div>
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setPaused((v) => !v)}
+              aria-pressed={paused}
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-blue-400 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-500 dark:hover:text-blue-400">
+              <svg
+                aria-hidden
+                focusable="false"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="h-4 w-4">
+                {paused ? (
+                  <path d="M8 5v14l11-7z" />
+                ) : (
+                  <path d="M7 5h4v14H7zM13 5h4v14h-4z" />
+                )}
+              </svg>
+              {paused ? '继续滚动' : '暂停滚动'}
+            </button>
           </div>
         </section>
       </div>

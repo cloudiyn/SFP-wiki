@@ -27,6 +27,9 @@
   --ifm-color-primary-lighter: #60a5fa;
   --ifm-color-primary-lightest: #93c5fd;
   --ifm-code-font-size: 95%;
+  /* 显式中日韩字体栈：不同系统上中文字形与行高更一致 */
+  --ifm-font-family-base: system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --ifm-footer-background-color: #0b1120;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
@@ -123,7 +126,9 @@
   animation: sfp-marquee 60s linear infinite;
 }
 
-.sfp-marquee:hover .sfp-marquee-track {
+.sfp-marquee:hover .sfp-marquee-track,
+.sfp-marquee:focus-within .sfp-marquee-track,
+.sfp-marquee-track.is-paused {
   animation-play-state: paused;
 }
 
@@ -143,4 +148,51 @@
   color: #fff;
   background: #64748b;
   vertical-align: middle;
+}
+/* ---------- 可读性与可访问性 ---------- */
+
+/* 导航搜索框：placeholder 与快捷键提示在浅色下只有 1.48:1，抬到 6:1 以上 */
+.navbar__search-input::placeholder {
+  color: #475569;
+  opacity: 1;
+}
+
+.navbar__search [class*='searchHint'] {
+  color: #475569;
+  border-color: #cbd5e1;
+}
+
+[data-theme='dark'] .navbar__search-input::placeholder {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .navbar__search [class*='searchHint'] {
+  color: #cbd5e1;
+  border-color: #475569;
+}
+
+/* 键盘焦点：浏览器默认黑框在暗色主题下几乎看不见 */
+:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* 正文行宽：823px 约 40 字一行，收到 47rem（约 752px）更接近舒适阅读宽度 */
+.theme-doc-markdown {
+  max-width: 47rem;
+}
+
+/* 移动端触控目标不小于 44x44 */
+@media (max-width: 996px) {
+  .navbar__toggle {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navbar__search {
+    min-height: 44px;
+  }
 }

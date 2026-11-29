@@ -45,7 +45,7 @@ export default function ManualSwitch({items}: {items: ManualItem[]}): React.Reac
           to={it.to}
           className={
             it.primary
-              ? 'group flex items-center gap-5 rounded-2xl bg-linear-to-r from-blue-600 to-indigo-600 px-6 py-6 text-white! shadow-lg shadow-blue-600/25 transition hover:-translate-y-0.5 hover:no-underline! hover:shadow-xl dark:from-blue-500 dark:to-indigo-500'
+              ? 'group flex items-center gap-5 rounded-2xl bg-linear-to-r from-blue-600 to-indigo-600 px-6 py-6 text-white! shadow-lg shadow-blue-600/25 transition hover:-translate-y-0.5 hover:no-underline! hover:shadow-xl dark:from-blue-600 dark:to-indigo-600'
               : 'group flex items-center gap-5 rounded-2xl border border-slate-200 bg-white px-6 py-6 text-slate-900! shadow-sm transition hover:-translate-y-0.5 hover:border-blue-400! hover:no-underline! hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:text-white! dark:hover:border-blue-500!'
           }>
           <span
@@ -55,6 +55,8 @@ export default function ManualSwitch({items}: {items: ManualItem[]}): React.Reac
                 : 'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400'
             }>
             <svg
+              aria-hidden
+              focusable="false"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
