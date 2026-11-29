@@ -196,3 +196,53 @@
     min-height: 44px;
   }
 }
+/* ---------- 文档里的语义化强调（守则页等） ---------- */
+
+/* 黄色马克笔高亮：<mark> 默认是浏览器亮黄底，这里改成半高亮 */
+mark {
+  background: linear-gradient(transparent 58%, rgba(250, 204, 21, 0.55) 58%);
+  color: inherit;
+  padding: 0 0.1em;
+}
+
+[data-theme='dark'] mark {
+  background: linear-gradient(transparent 58%, rgba(250, 204, 21, 0.32) 58%);
+  color: inherit;
+}
+
+/* 语义色：浅色主题取深色，暗色主题取浅色，保证 4.5:1 以上 */
+.doc-red {
+  color: #b3261e;
+}
+
+.doc-blue {
+  color: #0b5394;
+}
+
+.doc-amber {
+  color: #92400e;
+}
+
+.doc-orange {
+  color: #9a3412;
+}
+
+[data-theme='dark'] .doc-red {
+  color: #ffb4ab;
+}
+
+[data-theme='dark'] .doc-blue {
+  color: #8ecdf7;
+}
+
+[data-theme='dark'] .doc-amber {
+  color: #fbbf24;
+}
+
+[data-theme='dark'] .doc-orange {
+  color: #fdba74;
+}
+/* 提示框标题不要强制全大写，保留 LittleSkin / mod 等原始大小写 */
+.theme-admonition [class*='admonitionHeading'] {
+  text-transform: none;
+}

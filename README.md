@@ -197,6 +197,23 @@ npx docusaurus swizzle @docusaurus/theme-classic Footer --wrap --typescript
 - **改首页**：`src/pages/index.tsx`（纯 Tailwind 写法，三个板块入口卡片在顶部 `sections` 数组里，滚动图在 `gallery` 数组里）。
 - **换 logo / 图标**：覆盖 `static/img/logo.png`、`static/img/favicon.png` 即可，尺寸与用途见上面「首页与页脚」。
 
+## 文档里的强调样式
+
+正文里的颜色、高亮、提示框走这套约定，加新页面时照抄即可（`docs/guide/rules.md` 是样板）：
+
+| 写法 | 效果 |
+| --- | --- |
+| `**粗体**` | 关键词强调，对应原腾讯文档里的 bold |
+| `*斜体*` | 语气补充（吐槽、旁白） |
+| `<mark>**…**</mark>` | 黄色马克笔高亮，标最容易踩的坑 |
+| `<strong className="doc-red">…</strong>` | 红色底线（法律声明、永久封禁、必读） |
+| `doc-blue` / `doc-amber` / `doc-orange` | 分级配色，守则处罚表的 1–4 级 |
+| `:::danger` / `:::warning` / `:::caution` / `:::info` / `:::tip 标题` | 提示框；闭合的 `:::` 前留一个空行 |
+
+四个语义色在浅色/暗色下各有一套取值（`src/css/custom.css` 的 `.doc-red` 段），都过了 4.5:1；不要直接写 `style={{color: ...}}`，暗色下会糊。
+
+提示框标题默认 `text-transform: uppercase`，会把 LittleSkin 变成 LITTLESKIN；`custom.css` 里用 `.theme-admonition [class*='admonitionHeading']` 关掉了（要比主题的 `.admonitionHeading_xxx` 多一层，否则同权重、主题在后，压不住）。
+
 ## 已知坑（都已在工程里处理）
 
 1. **webpack 5.112 与 webpackbar 6 冲突**
@@ -241,3 +258,7 @@ npx docusaurus swizzle @docusaurus/theme-classic Footer --wrap --typescript
 11. **无缝滚动不能用 `gap`**
    `gap` 只作用于同一容器内相邻项，两遍拼接处的间距会少一半，动画到 `-50%` 时看得见跳一下。
    处理：每项用 `margin-right`，`.sfp-marquee-track` 不设 `gap`。
+
+12. **提示框闭合的 `:::` 前要有空行**
+   列表或表格紧贴 `:::` 时，最后一段会被并进容器，整块样式可能失效。
+   处理：闭合行前留一个空行（`docs/guide/rules.md` 都按这个格式写）。
