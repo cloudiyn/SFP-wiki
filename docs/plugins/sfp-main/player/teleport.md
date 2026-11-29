@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-main/player/teleport
+slug: /sfp-main/player/teleport
 title: 传送
 sidebar_label: 传送
 ---

@@ -1,10 +1,10 @@
 ---
-slug: /plugins/sfp-main/player
+slug: /sfp-main/player
 title: 玩家手册
 sidebar_label: 玩家手册首页
 ---
 
-这份手册只讲**玩家能用到的功能**：菜单、传送、垃圾桶、连锁挖矿。装插件、改配置、用假人和处罚命令请看[腐竹手册](/docs/plugins/sfp-main/admin)。
+这份手册只讲**玩家能用到的功能**：菜单、传送、垃圾桶、连锁挖矿。装插件、改配置、用假人和处罚命令请看[腐竹手册](/plugins/sfp-main/admin)。
 
 ## 三分钟上手
 
@@ -36,13 +36,13 @@ sidebar_label: 玩家手册首页
 
 普通玩家不需要额外权限：`sfpmenu.player`（菜单、垃圾桶）与 `sfpmenu.teleport`（全部传送）**默认所有人都有**。
 
-需要权限的只有：设置 / 删除公共传送点、假人、处罚命令、管理命令 —— 这些在[腐竹手册](/docs/plugins/sfp-main/admin/permissions)里。
+需要权限的只有：设置 / 删除公共传送点、假人、处罚命令、管理命令 —— 这些在[腐竹手册](/plugins/sfp-main/admin/permissions)里。
 
 ## 分章阅读
 
 | 章节 | 内容 |
 | --- | --- |
-| [菜单与界面](/docs/plugins/sfp-main/player/menu) | 主菜单九个按钮、菜单钟、界面样式、鞘翅兑换 |
-| [传送](/docs/plugins/sfp-main/player/teleport) | `/back` `/home` `/warp` `/tpa` `/rtp` 的规则与冷却 |
-| [清扫、垃圾桶与连锁挖矿](/docs/plugins/sfp-main/player/world) | 掉落物去哪了、怎么取回、蹲下连锁挖矿 |
-| [玩家常见问题](/docs/plugins/sfp-main/player/faq) | 点不动、传不了、东西不见了 |
+| [菜单与界面](/plugins/sfp-main/player/menu) | 主菜单九个按钮、菜单钟、界面样式、鞘翅兑换 |
+| [传送](/plugins/sfp-main/player/teleport) | `/back` `/home` `/warp` `/tpa` `/rtp` 的规则与冷却 |
+| [清扫、垃圾桶与连锁挖矿](/plugins/sfp-main/player/world) | 掉落物去哪了、怎么取回、蹲下连锁挖矿 |
+| [玩家常见问题](/plugins/sfp-main/player/faq) | 点不动、传不了、东西不见了 |

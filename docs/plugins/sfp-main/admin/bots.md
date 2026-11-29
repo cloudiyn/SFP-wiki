@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-main/admin/bots
+slug: /sfp-main/admin/bots
 title: 假人系统
 sidebar_label: 假人系统
 ---

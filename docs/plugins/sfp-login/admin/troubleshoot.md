@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-login/admin/troubleshoot
+slug: /sfp-login/admin/troubleshoot
 title: 排错
 sidebar_label: 排错
 ---

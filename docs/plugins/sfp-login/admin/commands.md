@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-login/admin/commands
+slug: /sfp-login/admin/commands
 title: 命令与权限
 sidebar_label: 命令与权限
 ---
@@ -44,7 +44,7 @@ sidebar_label: 命令与权限
 | `/totp remove <码>` | 解绑 |
 | `/hzl re` | 重新认证 |
 
-逐条说明见[玩家指南](/docs/plugins/sfp-login/player)。
+逐条说明见[玩家指南](/plugins/sfp-login/player)。
 
 ## 常用后台操作
 

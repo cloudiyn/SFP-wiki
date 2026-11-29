@@ -1,5 +1,5 @@
 ---
-slug: /intro
+slug: /
 title: 介绍
 sidebar_label: 介绍
 ---
@@ -16,13 +16,13 @@ sidebar_label: 介绍
 
 | 章节 | 适合谁 | 内容 |
 | --- | --- | --- |
-| [玩家游玩守则](/docs/rules) | **所有人，必读** | 行为规范、违规处罚标准 |
-| [登录方式](/docs/play/login) | 第一次进服 | 离线 / 正版 / LittleSkin 三种登录 |
-| [进服地址](/docs/play/join) | 第一次进服 | 主线路与备用线路 |
-| [本服特色](/docs/features) | 想了解服务器 | 种子、玩家决策制度、举报制度 |
+| [玩家游玩守则](/guide/rules) | **所有人，必读** | 行为规范、违规处罚标准 |
+| [登录方式](/guide/play/login) | 第一次进服 | 离线 / 正版 / LittleSkin 三种登录 |
+| [进服地址](/guide/play/join) | 第一次进服 | 主线路与备用线路 |
+| [本服特色](/guide/features) | 想了解服务器 | 种子、玩家决策制度、举报制度 |
 
 ## 关于本服
 
 星落平原是一个休闲向的 MC 生存冒险服务器。我们希望玩家在这里能安心建造、结伴冒险，
 所以把「不欺负人、不作弊、不搞破坏」写进了守则里，也把决定权交给了玩家自己——
-详见[玩家决策制度](/docs/features/decision)。
+详见[玩家决策制度](/guide/features/decision)。

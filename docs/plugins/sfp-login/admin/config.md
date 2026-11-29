@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-login/admin/config
+slug: /sfp-login/admin/config
 title: 配置说明
 sidebar_label: 配置
 ---

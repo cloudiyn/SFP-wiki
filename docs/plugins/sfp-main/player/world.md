@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-main/player/world
+slug: /sfp-main/player/world
 title: 清扫、垃圾桶与连锁挖矿
 sidebar_label: 清扫·垃圾桶·连锁挖矿
 ---
@@ -75,5 +75,5 @@ sidebar_label: 清扫·垃圾桶·连锁挖矿
 
 ## 相关
 
-- 扫地、垃圾桶、连锁挖矿的配置项：[配置文件](/docs/plugins/sfp-main/admin/config)
-- 菜单打不开、按钮没反应：[玩家常见问题](/docs/plugins/sfp-main/player/faq)
+- 扫地、垃圾桶、连锁挖矿的配置项：[配置文件](/plugins/sfp-main/admin/config)
+- 菜单打不开、按钮没反应：[玩家常见问题](/plugins/sfp-main/player/faq)

@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-main/admin/data
+slug: /sfp-main/admin/data
 title: 数据、备份与排错
 sidebar_label: 数据·备份·排错
 ---
@@ -68,7 +68,7 @@ sidebar_label: 数据·备份·排错
 | 菜单打不开 | `menu.yml` 的 `enabled`、`config.yml` 的 `mode` |
 | 占位符显示原样 | 没装 PAPI；或文案里写成了 `%key%`（插件占位符要写 `{key}`） |
 | 传送数据「没了」 | `/sfp db` 看库路径与行数；确认 `teleport.yml` 的 `database.file` 没被改 |
-| 玩家卡在「加载地形中」 | 处罚踢出延迟被调成 0；跨服环境必须 ≥1 tick（见[处罚系统](/docs/plugins/sfp-main/admin/punish#踢出时机与跨服代理)） |
+| 玩家卡在「加载地形中」 | 处罚踢出延迟被调成 0；跨服环境必须 ≥1 tick（见[处罚系统](/plugins/sfp-main/admin/punish#踢出时机与跨服代理)） |
 | 假人重建失败 | 服务端大版本更新导致 NMS 变化，带异常日志提 issue |
 | 计分板卡顿 | 2.16.7 起已改为增量写回；旧版请升级 |
 

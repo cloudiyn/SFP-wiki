@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-login/player
+slug: /sfp-login/player
 title: 玩家指南
 sidebar_label: 玩家指南
 ---

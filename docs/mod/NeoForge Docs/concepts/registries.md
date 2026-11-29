@@ -1,5 +1,5 @@
 ---
-slug: mod/neoforge/concpets
+slug: /neoforge/registries
 title: 注册表
 sidebar_label: 注册表
 ---

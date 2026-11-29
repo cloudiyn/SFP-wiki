@@ -2,6 +2,26 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
+// 三个独立的文档实例：游玩文档 /guide（preset 默认实例）、
+// 插件文档 /plugins、镜像文档 /mod（由下面的 plugins 提供）。
+// 每个实例有自己的目录与侧边栏文件，顶部导航按板块切换。
+const extraDocsPlugins = [
+  {
+    id: 'plugins',
+    path: 'docs/plugins',
+    routeBasePath: '/plugins',
+    sidebarPath: './sidebars.plugins.ts',
+    showLastUpdateTime: false,
+  },
+  {
+    id: 'mod',
+    path: 'docs/mod',
+    routeBasePath: '/mod',
+    sidebarPath: './sidebars.mod.ts',
+    showLastUpdateTime: false,
+  },
+];
+
 const config: Config = {
   title: '星落平原 Wiki',
   tagline: '友好、公平、有活力的 MC 生存冒险社区',
@@ -28,18 +48,21 @@ const config: Config = {
     emoji: true,
   },
 
-  plugins: ['./plugins/postcss-tailwindcss-loader'],
+  plugins: [
+    './plugins/postcss-tailwindcss-loader',
+    ...extraDocsPlugins.map((options) => ['@docusaurus/plugin-content-docs', options]),
+  ],
 
   presets: [
     [
       'classic',
       {
+        // 默认文档实例 = 游玩文档（/guide）
         docs: {
+          path: 'docs/guide',
+          routeBasePath: '/guide',
           sidebarPath: './sidebars.ts',
           showLastUpdateTime: false,
-          // 协作者最初搭的脚手架示例（create-docusaurus 模板）留在仓库里但不上线，
-          // 其中 docs/intro.mdx 与本站的 docs/intro.md 会撞同一个文档 id。
-          exclude: ['**/tutorial-basics/**', '**/tutorial-extras/**', '**/intro.mdx'],
         },
         blog: false,
         theme: {
@@ -62,6 +85,9 @@ const config: Config = {
         highlightSearchTermsOnTargetPage: true,
         searchResultLimits: 8,
         searchBarShortcutKeymap: 'ctrl+k',
+        // 多文档实例：三个板块都进同一个搜索索引
+        docsRouteBasePath: ['/guide', '/plugins', '/mod'],
+        docsDir: ['docs/guide', 'docs/plugins', 'docs/mod'],
       },
     ],
     '@docusaurus/theme-mermaid',
@@ -78,11 +104,24 @@ const config: Config = {
       items: [
         {
           type: 'docSidebar',
-          sidebarId: 'mainSidebar',
+          sidebarId: 'guideSidebar',
           position: 'left',
-          label: '文档',
+          label: '游玩文档',
         },
-        {to: '/docs/rules', label: '玩家守则', position: 'left'},
+        {
+          type: 'docSidebar',
+          sidebarId: 'pluginsSidebar',
+          docsPluginId: 'plugins',
+          position: 'left',
+          label: '插件文档',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'modSidebar',
+          docsPluginId: 'mod',
+          position: 'left',
+          label: '镜像文档',
+        },
         {to: '/about', label: '关于', position: 'left'},
         {
           href: 'https://starfallplain.cn',
@@ -95,27 +134,27 @@ const config: Config = {
       style: 'dark',
       links: [
         {
-          title: '文档',
+          title: '游玩文档',
           items: [
-            {label: '介绍', to: '/docs/intro'},
-            {label: '玩家游玩守则', to: '/docs/rules'},
-            {label: '登录方式', to: '/docs/play/login'},
+            {label: '介绍', to: '/guide'},
+            {label: '玩家游玩守则', to: '/guide/rules'},
+            {label: '登录方式', to: '/guide/play/login'},
           ],
         },
         {
-          title: '服务器',
+          title: '插件文档',
           items: [
-            {label: '进服地址', to: '/docs/play/join'},
-            {label: '本服特色', to: '/docs/features'},
-            {label: '服务器主页', href: 'https://starfallplain.cn'},
+            {label: '插件总览', to: '/plugins'},
+            {label: 'SFP-main', to: '/plugins/sfp-main'},
+            {label: 'SFP-login', to: '/plugins/sfp-login'},
           ],
         },
         {
           title: '更多',
           items: [
+            {label: '镜像文档', to: '/mod'},
             {label: '关于本站', to: '/about'},
-            {label: '玩家决策制度', to: '/docs/features/decision'},
-            {label: '举报制度', to: '/docs/features/report'},
+            {label: '服务器主页', href: 'https://starfallplain.cn'},
           ],
         },
       ],

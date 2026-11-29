@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-main/player/faq
+slug: /sfp-main/player/faq
 title: 玩家常见问题
 sidebar_label: 常见问题
 ---
@@ -90,4 +90,4 @@ sidebar_label: 常见问题
 
 ---
 
-还有解决不了的问题，带上**截图 + 出现时间**找在线管理员，或按[举报制度](/docs/features/report)的渠道反馈。
+还有解决不了的问题，带上**截图 + 出现时间**找在线管理员，或按[举报制度](/guide/features/report)的渠道反馈。

@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-main/admin/punish
+slug: /sfp-main/admin/punish
 title: 处罚系统
 sidebar_label: 处罚系统
 ---

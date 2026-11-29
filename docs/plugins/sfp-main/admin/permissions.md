@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-main/admin/permissions
+slug: /sfp-main/admin/permissions
 title: 权限与命令
 sidebar_label: 权限与命令
 ---
@@ -92,7 +92,7 @@ lp group admin permission set sfpmenu.punish.unmute true
 | `/sfp db checkpoint` | `sfpmenu.admin` | WAL 合并回主库（备份前跑） |
 | `/sfp sweep on / off` | `sfpmenu.clean.manage` | 开关自动扫地（状态持久） |
 | `/sfp sweep except add / remove <世界> <X> <Z>` | `sfpmenu.clean.manage` | 维护扫地例外区块 |
-| `/sfp player <子命令>` | `sfpmenu.bot` | 假人，见[假人系统](/docs/plugins/sfp-main/admin/bots) |
+| `/sfp player <子命令>` | `sfpmenu.bot` | 假人，见[假人系统](/plugins/sfp-main/admin/bots) |
 | `/sfpcheck <处罚ID 或 玩家名>` | `sfpmenu.punish.check` | 查处罚记录 |
 | `/sfpwarn <在线玩家> <原因>` | `sfpmenu.punish.warn` | 警告 |
 | `/sfpkick <在线玩家> <原因>` | `sfpmenu.punish.kick` | 踢出 |

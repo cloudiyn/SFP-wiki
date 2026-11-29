@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-main/player/menu
+slug: /sfp-main/player/menu
 title: 菜单与界面
 sidebar_label: 菜单与界面
 ---
@@ -80,4 +80,4 @@ sidebar_label: 菜单与界面
 
 ## 菜单打不开？
 
-见[玩家常见问题](/docs/plugins/sfp-main/player/faq)。最常见的原因是腐竹在 `config.yml` 里把 `mode` 设成了 `punish-only` —— 那个模式下整个菜单都不装配。
+见[玩家常见问题](/plugins/sfp-main/player/faq)。最常见的原因是腐竹在 `config.yml` 里把 `mode` 设成了 `punish-only` —— 那个模式下整个菜单都不装配。

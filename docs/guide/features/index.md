@@ -18,13 +18,13 @@ sidebar_label: 总览
   审核通过的服务器内容类建议会在尽快实装；
 - 如果被驳回，你可以对服主的驳回原因提出复核，你可以选择补充你的证据，或者和服主直接 QQ 电话对线也可以：）。
 
-[了解详情](/docs/features/decision)
+[了解详情](/guide/features/decision)
 
 ## 举报制度
 
 你可以向任意在线管理员举报其他玩家的违规行为，或者 QQ 私信腐竹，我们一定会受理并按照处罚标准判罚。
 
-[了解详情](/docs/features/report)
+[了解详情](/guide/features/report)
 
 ---
 

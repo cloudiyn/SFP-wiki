@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-main/admin/install
+slug: /sfp-main/admin/install
 title: 安装与部署
 sidebar_label: 安装与部署
 ---
@@ -65,7 +65,7 @@ mode: punish-only
 
 `punish-only` 下**只装配处罚系统与 `/sfp` 管理命令**，菜单、传送、扫地、垃圾桶、假人、Tab、计分板全部不装配，对应命令也不注册。这样每个子服不用重复跑菜单与传送，只需执行 `/sfpban` 一类命令。
 
-模式改动**必须重启**。子服接同一个处罚库的做法见[处罚系统 · 群组服](/docs/plugins/sfp-main/admin/punish#群组服共用处罚库)。
+模式改动**必须重启**。子服接同一个处罚库的做法见[处罚系统 · 群组服](/plugins/sfp-main/admin/punish#群组服共用处罚库)。
 
 ## 从源码构建
 
@@ -91,11 +91,11 @@ mvn clean package
 | --- | --- | --- |
 | `Unsupported class file major version 69` | 用了低于 25 的 JDK | 换 JDK 25 运行 |
 | 插件未出现在 `/plugins` | 服务端不是 Paper | 换 Paper / Purpur |
-| `新旧两处主库同时存在` + `severe` | 根目录与 `data/` 都有同名 .db | 保留新库、移走旧库后重启（见[数据](/docs/plugins/sfp-main/admin/data)） |
+| `新旧两处主库同时存在` + `severe` | 根目录与 `data/` 都有同名 .db | 保留新库、移走旧库后重启（见[数据](/plugins/sfp-main/admin/data)） |
 | `占位符注册失败` warning | 没装 PAPI 或 PAPI 版本过旧 | 可忽略；需要占位符就装 PAPI |
 | 假人 `重建失败` | 服务端内部结构变化（大版本更新后） | 带上异常日志提 issue |
 
 ## 下一步
 
-- [配置文件](/docs/plugins/sfp-main/admin/config)：每个 yml 的关键项
-- [权限与命令](/docs/plugins/sfp-main/admin/permissions)：给管理组发权限
+- [配置文件](/plugins/sfp-main/admin/config)：每个 yml 的关键项
+- [权限与命令](/plugins/sfp-main/admin/permissions)：给管理组发权限

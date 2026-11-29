@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-main/admin/config
+slug: /sfp-main/admin/config
 title: 配置文件
 sidebar_label: 配置文件
 ---
@@ -262,7 +262,7 @@ scoreboard:
 
 ## punish.yml
 
-见[处罚系统](/docs/plugins/sfp-main/admin/punish#文案punishyml)，那里讲了文案键、`kick-delay-ticks` 与库路径。
+见[处罚系统](/plugins/sfp-main/admin/punish#文案punishyml)，那里讲了文案键、`kick-delay-ticks` 与库路径。
 
 ## 旧配置合并
 

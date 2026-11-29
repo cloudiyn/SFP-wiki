@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-login/admin/install
+slug: /sfp-login/admin/install
 title: 安装与部署
 sidebar_label: 安装
 ---

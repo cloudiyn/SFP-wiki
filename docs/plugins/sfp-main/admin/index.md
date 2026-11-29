@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-main/admin
+slug: /sfp-main/admin
 title: 腐竹手册
 sidebar_label: 腐竹手册首页
 ---
@@ -7,7 +7,7 @@ sidebar_label: 腐竹手册首页
 面向服主 / 管理员：怎么装、怎么配、怎么发权限、怎么用假人和处罚系统、数据怎么备份。
 
 :::tip 玩家别在这页找命令
-玩家向的菜单、传送、垃圾桶用法在[玩家手册](/docs/plugins/sfp-main/player)。
+玩家向的菜单、传送、垃圾桶用法在[玩家手册](/plugins/sfp-main/player)。
 :::
 
 ## 部署前检查
@@ -31,12 +31,12 @@ sidebar_label: 腐竹手册首页
 
 | 章节 | 什么时候看 |
 | --- | --- |
-| [安装与部署](/docs/plugins/sfp-main/admin/install) | 第一次装、升级、群组服只跑处罚 |
-| [配置文件](/docs/plugins/sfp-main/admin/config) | 改菜单、改冷却、改文案、改 Tab |
-| [权限与命令](/docs/plugins/sfp-main/admin/permissions) | 发权限、查全部管理命令 |
-| [假人系统](/docs/plugins/sfp-main/admin/bots) | 创建 / 驱动假人、动作序列、可编辑背包 |
-| [处罚系统](/docs/plugins/sfp-main/admin/punish) | 封禁 / 禁言 / 踢出 / 警告、跨服代理注意事项 |
-| [数据、备份与排错](/docs/plugins/sfp-main/admin/data) | 备份、迁移旧库、`/sfp test`、常见故障 |
+| [安装与部署](/plugins/sfp-main/admin/install) | 第一次装、升级、群组服只跑处罚 |
+| [配置文件](/plugins/sfp-main/admin/config) | 改菜单、改冷却、改文案、改 Tab |
+| [权限与命令](/plugins/sfp-main/admin/permissions) | 发权限、查全部管理命令 |
+| [假人系统](/plugins/sfp-main/admin/bots) | 创建 / 驱动假人、动作序列、可编辑背包 |
+| [处罚系统](/plugins/sfp-main/admin/punish) | 封禁 / 禁言 / 踢出 / 警告、跨服代理注意事项 |
+| [数据、备份与排错](/plugins/sfp-main/admin/data) | 备份、迁移旧库、`/sfp test`、常见故障 |
 
 ## 常用管理命令速查
 

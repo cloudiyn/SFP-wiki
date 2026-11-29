@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-login
+slug: /sfp-login
 title: SFP-login 总览
 sidebar_label: 插件总览
 ---
@@ -29,11 +29,11 @@ SFP-login 装在 Velocity 代理上，管登录与代理层防护。两者互不
 
 | 手册 | 适合谁 | 从哪开始 |
 | --- | --- | --- |
-| [玩家指南](/docs/plugins/sfp-login/player) | 玩家 | 注册、登录、改密码、找回密码、二步验证 |
-| [腐竹手册：安装](/docs/plugins/sfp-login/admin/install) | 腐竹 | 装代理插件、选数据库、选工作模式 |
-| [腐竹手册：配置](/docs/plugins/sfp-login/admin/config) | 腐竹 | 逐项配置说明 |
-| [腐竹手册：命令与权限](/docs/plugins/sfp-login/admin/commands) | 腐竹 / 管理 | 玩家命令、管理命令、权限节点 |
-| [腐竹手册：排错](/docs/plugins/sfp-login/admin/troubleshoot) | 腐竹 | 卡等待服、运行库下载失败、配置不生效 |
+| [玩家指南](/plugins/sfp-login/player) | 玩家 | 注册、登录、改密码、找回密码、二步验证 |
+| [腐竹手册：安装](/plugins/sfp-login/admin/install) | 腐竹 | 装代理插件、选数据库、选工作模式 |
+| [腐竹手册：配置](/plugins/sfp-login/admin/config) | 腐竹 | 逐项配置说明 |
+| [腐竹手册：命令与权限](/plugins/sfp-login/admin/commands) | 腐竹 / 管理 | 玩家命令、管理命令、权限节点 |
+| [腐竹手册：排错](/plugins/sfp-login/admin/troubleshoot) | 腐竹 | 卡等待服、运行库下载失败、配置不生效 |
 
 ## 架构一眼看懂
 
@@ -73,5 +73,5 @@ flowchart LR
 | 可选前置 | LimboAPI（等待服）、Floodgate（基岩版） |
 
 :::warning 第一次启动需要外网
-主插件是**普通 jar**，不含第三方运行库。首次启动时会把 Configurate、Exposed、JDBC 驱动、Hikari、Kotlin 运行库等下载到 `plugins/hyperzonelogin/libs/`。内网 / 无外网的机器要先手动填好这个目录，见[安装](/docs/plugins/sfp-login/admin/install#运行库缓存)。
+主插件是**普通 jar**，不含第三方运行库。首次启动时会把 Configurate、Exposed、JDBC 驱动、Hikari、Kotlin 运行库等下载到 `plugins/hyperzonelogin/libs/`。内网 / 无外网的机器要先手动填好这个目录，见[安装](/plugins/sfp-login/admin/install#运行库缓存)。
 :::

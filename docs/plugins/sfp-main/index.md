@@ -1,5 +1,5 @@
 ---
-slug: /plugins/sfp-main
+slug: /sfp-main
 title: SFP-main 总览
 sidebar_label: 插件总览
 ---
@@ -25,13 +25,13 @@ sidebar_label: 插件总览
 
 | 模块 | 一句话 | 玩家手册 | 腐竹手册 |
 | --- | --- | --- | --- |
-| 主菜单 / 菜单钟 / 界面样式 | 5 行 GUI，钟右键直接开菜单 | [菜单与界面](/docs/plugins/sfp-main/player/menu) | [配置文件](/docs/plugins/sfp-main/admin/config) |
-| 传送（back/home/warp/tpa/rtp） | 三类传送 + 随机传送，延迟与冷却可调 | [传送](/docs/plugins/sfp-main/player/teleport) | [配置文件](/docs/plugins/sfp-main/admin/config) |
-| 自动扫地 / 垃圾桶 | 15 分钟一轮，清扫物进桶可取回 | [清扫、垃圾桶与连锁挖矿](/docs/plugins/sfp-main/player/world) | [配置](/docs/plugins/sfp-main/admin/config) |
-| 连锁挖矿 | 蹲下挖矿连锁同种矿脉，扣饱食度 | [同上](/docs/plugins/sfp-main/player/world) | [配置](/docs/plugins/sfp-main/admin/config) |
-| 假人 | 真玩家实体，可驱动、保区块 | 需要权限，见腐竹手册 | [假人系统](/docs/plugins/sfp-main/admin/bots) |
-| 处罚系统 | 警告/踢出/封禁/禁言 + 查询解除 | — | [处罚系统](/docs/plugins/sfp-main/admin/punish) |
-| Tab / 计分板 | 内容与刷新频率全在 `display.yml` | — | [配置文件](/docs/plugins/sfp-main/admin/config) |
+| 主菜单 / 菜单钟 / 界面样式 | 5 行 GUI，钟右键直接开菜单 | [菜单与界面](/plugins/sfp-main/player/menu) | [配置文件](/plugins/sfp-main/admin/config) |
+| 传送（back/home/warp/tpa/rtp） | 三类传送 + 随机传送，延迟与冷却可调 | [传送](/plugins/sfp-main/player/teleport) | [配置文件](/plugins/sfp-main/admin/config) |
+| 自动扫地 / 垃圾桶 | 15 分钟一轮，清扫物进桶可取回 | [清扫、垃圾桶与连锁挖矿](/plugins/sfp-main/player/world) | [配置](/plugins/sfp-main/admin/config) |
+| 连锁挖矿 | 蹲下挖矿连锁同种矿脉，扣饱食度 | [同上](/plugins/sfp-main/player/world) | [配置](/plugins/sfp-main/admin/config) |
+| 假人 | 真玩家实体，可驱动、保区块 | 需要权限，见腐竹手册 | [假人系统](/plugins/sfp-main/admin/bots) |
+| 处罚系统 | 警告/踢出/封禁/禁言 + 查询解除 | — | [处罚系统](/plugins/sfp-main/admin/punish) |
+| Tab / 计分板 | 内容与刷新频率全在 `display.yml` | — | [配置文件](/plugins/sfp-main/admin/config) |
 
 ## 两种工作模式
 
@@ -58,5 +58,5 @@ sidebar_label: 插件总览
 
 ## 下一步
 
-- 想直接开玩：[玩家手册首页](/docs/plugins/sfp-main/player)
-- 想部署到服务器：[安装与部署](/docs/plugins/sfp-main/admin/install)
+- 想直接开玩：[玩家手册首页](/plugins/sfp-main/player)
+- 想部署到服务器：[安装与部署](/plugins/sfp-main/admin/install)
