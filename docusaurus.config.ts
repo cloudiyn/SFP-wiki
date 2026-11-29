@@ -25,7 +25,7 @@ const extraDocsPlugins = [
 const config: Config = {
   title: '星落平原 Wiki',
   tagline: '友好、公平、有活力的 MC 生存冒险社区',
-  favicon: 'img/favicon.svg',
+  favicon: 'img/favicon.png',
 
   url: 'https://docs.starfallplain.cn',
   baseUrl: '/',
@@ -100,7 +100,7 @@ const config: Config = {
     },
     navbar: {
       title: '星落平原',
-      logo: {alt: '星落平原', src: 'img/logo.svg'},
+      logo: {alt: '星落平原', src: 'img/logo.png'},
       items: [
         {
           type: 'docSidebar',

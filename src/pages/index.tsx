@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 
@@ -56,8 +57,17 @@ const sections: Section[] = [
   },
 ];
 
+/** 首页「服务器掠影」：横向无限滚动的实拍图 */
+const gallery = [
+  {src: '/img/gallery/anniversary-front.webp', alt: '星落平原一周年合影（正面）', caption: '一周年合影 · 正面'},
+  {src: '/img/gallery/anniversary-side.webp', alt: '星落平原一周年合影（侧面）', caption: '一周年合影 · 侧面'},
+  {src: '/img/gallery/castle.webp', alt: '服务器主城与城墙夜景', caption: '主城城墙'},
+  {src: '/img/gallery/group.webp', alt: '玩家在主城台阶前的合影', caption: '玩家合影'},
+];
+
 export default function Home(): React.ReactElement {
   const {siteConfig} = useDocusaurusContext();
+  const baseUrl = useBaseUrl('/');
 
   return (
     <Layout title="首页" description={siteConfig.tagline}>
@@ -168,6 +178,36 @@ starfallplain.cn
 # 主线路卡顿时用备用线路
 mc.u616150.nyat.app`}</code>
             </pre>
+          </div>
+        </section>
+
+        <section className="relative overflow-hidden border-t border-slate-200 bg-slate-50 py-16 dark:border-slate-800 dark:bg-slate-900/40">
+          <div className="mx-auto max-w-3xl px-6 text-center">
+            <img
+              src={baseUrl + 'img/anniversary-banner.png'}
+              alt="星落平原服务器一周年"
+              className="mx-auto h-24 w-auto sm:h-32"
+            />
+            <p className="mt-4 text-slate-600 dark:text-slate-300">
+              一周年合影、主城城墙、一起盖过的建筑 —— 都是服务器里真实的画面。
+            </p>
+          </div>
+          <div className="sfp-marquee mt-10 overflow-hidden">
+            <div className="sfp-marquee-track">
+              {[...gallery, ...gallery].map((g, i) => (
+                <figure key={g.src + i} className="mr-6 w-[368px] shrink-0">
+                  <img
+                    src={baseUrl + g.src.slice(1)}
+                    alt={g.alt}
+                    loading="lazy"
+                    className="h-[207px] w-full rounded-xl object-cover shadow-lg shadow-slate-900/10 ring-1 ring-black/5"
+                  />
+                  <figcaption className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
+                    {g.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
       </div>

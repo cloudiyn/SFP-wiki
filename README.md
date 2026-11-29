@@ -79,9 +79,12 @@ npm run build -- --bundle-analyzer  # 打开包体积分析页
 │  ├─ mod/NeoForge Docs/        # 镜像文档（/mod），协作者维护
 │  ├─ intro.mdx、tutorial-*/    # 协作者的模板示例，不在任何实例目录里，不参与构建
 ├─ src/
-│  ├─ css/custom.css            # 主题变量 + Tailwind 引入
+│  ├─ css/custom.css            # 主题变量 + Tailwind 引入 + 备案栏/滚动动画样式
+│  ├─ components/ManualSwitch/  # 文档页「玩家/腐竹」大按钮选择器
+│  ├─ theme/Footer/index.tsx    # 包裹默认页脚，追加备案号条
 │  └─ pages/                    # index.tsx（板块选择页）/ about.md
-├─ static/img/                  # logo.svg、favicon.svg
+├─ static/img/                  # logo.png、favicon.png、beian-emblem.png、anniversary-banner.png
+│  └─ gallery/                  # 首页「服务器掠影」的四张实拍图
 ├─ plugins/postcss-tailwindcss-loader/   # 把 Tailwind 接进 Docusaurus 的 PostCSS 管线
 ├─ docusaurus.config.ts         # 站点配置（三个 docs 实例）
 ├─ sidebars.ts                  # 游玩文档侧边栏
@@ -148,6 +151,22 @@ docs/plugins/
 
 内容取自两个仓库的源码与配置默认值（克隆在 `.tmp/repos/`，不提交）：SFP-main 的 `features.md`、`玩家说明.md`、`src/main/resources/*.yml`；SFP-login 的各个 `*Config.kt` 与模块 README。改插件版本后记得同步版本号与默认值。
 
+## 首页与页脚
+
+**站点 logo / 图标**：导航栏用 `static/img/logo.png`（服务器像素星星，原图 100×100，放大了 192px 输出），浏览器标签图标用 `static/img/favicon.png`，都在 `docusaurus.config.ts` 的 `favicon` 和 `themeConfig.navbar.logo` 里。logo 在 CSS 里加了 7px 圆角（`.navbar__logo img`）。
+
+**备案号条**：页脚最下面那条「国徽 + 苏ICP备2026054751号-1」不是配置出来的，而是 swizzle 了页脚组件：
+
+```bash
+npx docusaurus swizzle @docusaurus/theme-classic Footer --wrap --typescript
+```
+
+生成的 `src/theme/Footer/index.tsx` 包住原页脚，在后面追加一个 `.sfp-beian` 条，链接指向 `https://beian.miit.gov.cn/`。国徽是 `static/img/beian-emblem.png`（原图 1024px 缩到 128px）。改文案或备案号改这个文件即可，样式在 `src/css/custom.css` 的 `.sfp-beian` 段。
+
+**服务器掠影（首页滚动图）**：图片在 `static/img/gallery/`，列表写在 `src/pages/index.tsx` 顶部的 `gallery` 数组里（src / alt / caption）。横向无限滚动靠 CSS 实现：`.sfp-marquee-track` 把同一组图渲染两遍，`@keyframes sfp-marquee` 位移 `-50%`；每张图用 `margin-right` 而不是 `gap`，这样两遍之间没有半个间距，循环才看不出接缝。鼠标悬停暂停，`prefers-reduced-motion` 下不滚动，两端用 `mask-image` 渐隐。
+
+换图时保持 16:9（368×207 会裁切），建议长边 ≤ 1600px 并存成 WebP，四张合计几百 KB 即可。
+
 ## 改内容的地方
 
 - **加游玩文档**：在 `docs/guide/` 下新建 `.md`，然后把 id 加进 `sidebars.ts` 的 `guideSidebar`。
@@ -156,7 +175,8 @@ docs/plugins/
 - **改导航/页脚/站点名**：`docusaurus.config.ts` 的 `title`、`tagline`、`url`、`themeConfig.navbar`、`themeConfig.footer`。
 - **改服务器地址/种子等事实信息**：`docs/guide/play/join.md`、`docs/guide/features/index.md`，首页 `src/pages/index.tsx` 里也有一份进服地址，记得同步。
 - **改配色**：`src/css/custom.css` 顶部的 `--ifm-color-primary` 系列变量。
-- **改首页**：`src/pages/index.tsx`（纯 Tailwind 写法，三个板块入口卡片在文件顶部的 `sections` 数组里）。
+- **改首页**：`src/pages/index.tsx`（纯 Tailwind 写法，三个板块入口卡片在顶部 `sections` 数组里，滚动图在 `gallery` 数组里）。
+- **换 logo / 图标**：覆盖 `static/img/logo.png`、`static/img/favicon.png` 即可，尺寸与用途见上面「首页与页脚」。
 
 ## 已知坑（都已在工程里处理）
 
@@ -187,3 +207,10 @@ docs/plugins/
 
 7. **搜索索引只在 `build` 后可用**
    `npm start` 下点搜索会提示 *The search index is only available when you run docusaurus build*，属正常现象。
+
+8. **`.footer` 上定义的 CSS 变量，页脚外面的元素取不到**
+   页脚底色原本写在 `.footer` 里（`--ifm-footer-background-color: #0b1120`），但备案条是页脚的兄弟元素，var() 取不到值 → 背景变透明，浅色主题下白字白底看不见。
+   处理：变量同时定义在 `:root`，备案条用 `var(--ifm-footer-background-color)`。
+
+9. **页脚要加内容只能 swizzle**
+   `themeConfig.footer` 只支持列与一行 `copyright` 文本，塞不了链接或图片，所以用 `swizzle ... Footer --wrap` 包一层再追加。

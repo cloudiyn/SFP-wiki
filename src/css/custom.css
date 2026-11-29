@@ -27,6 +27,7 @@
   --ifm-color-primary-lighter: #60a5fa;
   --ifm-color-primary-lightest: #93c5fd;
   --ifm-code-font-size: 95%;
+  --ifm-footer-background-color: #0b1120;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
@@ -64,6 +65,72 @@
   color: #8a6100;
   background: #f6ca27;
   vertical-align: middle;
+}
+
+/* 导航栏服务器 logo：圆角小方块 */
+.navbar__logo img {
+  border-radius: 7px;
+}
+
+/* 页脚备案栏：国徽 + 备案号 */
+.sfp-beian {
+  background: var(--ifm-footer-background-color);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 16px 18px;
+  text-align: center;
+}
+
+.sfp-beian__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.sfp-beian__inner img {
+  border-radius: 2px;
+}
+
+.sfp-beian__inner a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+}
+
+.sfp-beian__inner a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* 首页服务器掠影：无限横向滚动 */
+@keyframes sfp-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.sfp-marquee {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.sfp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sfp-marquee 60s linear infinite;
+}
+
+.sfp-marquee:hover .sfp-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sfp-marquee-track {
+    animation: none;
+  }
 }
 
 .sidebar-badge-wip::after {
