@@ -4,6 +4,8 @@ title: SFP-login 总览
 sidebar_label: 插件总览
 ---
 
+import ManualSwitch, {icons} from '@site/src/components/ManualSwitch';
+
 **SFP-login** 是服务器在用的**登录认证插件**，跑在 Velocity 代理上（不是 Paper 后端插件），负责「谁在登录、用什么方式登录、认证完成前把玩家放在哪里」。
 
 它是开源项目 **HyperZoneLogin** 的 fork（AGPL-3.0），上游文档在 [docs.h2l.icu](https://docs.h2l.icu)，本仓库为 [github.com/cloudiyn/SFP-login](https://github.com/cloudiyn/SFP-login)。
@@ -12,6 +14,30 @@ sidebar_label: 插件总览
 SFP-main 装在后端 Paper 服务器上，管菜单、传送、清扫、假人、处罚；
 SFP-login 装在 Velocity 代理上，管登录与代理层防护。两者互不依赖，可以只装一个。
 :::
+
+## 选择手册
+
+同一个插件，玩家和腐竹看的东西不一样，两种身份各有一本：
+
+<ManualSwitch
+  items={[
+    {
+      title: '玩家指南',
+      desc: '注册、登录、改密码、找回密码、二步验证，以及常见的提示对照。',
+      to: '/plugins/sfp-login/player',
+      icon: icons.player,
+      primary: true,
+    },
+    {
+      title: '腐竹手册',
+      desc: '安装部署、逐项配置、命令与权限、卡等待服与运行库排错。',
+      to: '/plugins/sfp-login/admin/install',
+      icon: icons.admin,
+    },
+  ]}
+/>
+
+腐竹手册分四篇，按顺序是 [安装](/plugins/sfp-login/admin/install) → [配置](/plugins/sfp-login/admin/config) → [命令与权限](/plugins/sfp-login/admin/commands) → [排错](/plugins/sfp-login/admin/troubleshoot)，侧边栏也能直接跳。
 
 ## 它能做什么
 
@@ -24,16 +50,6 @@ SFP-login 装在 Velocity 代理上，管登录与代理层防护。两者互不
 | 认证等待区 | 未认证玩家被固定在等待服（Limbo / 大厅），认证后按规则回到目标服 |
 | 代理层防护 | 连接限流、同 IP 会话上限、异常用户名拦截、认证失败联动冷却 |
 | 数据迁移 | 可从 MinecraftLink / 旧 ML / AuthMe 导入账号 |
-
-## 文档入口
-
-| 手册 | 适合谁 | 从哪开始 |
-| --- | --- | --- |
-| [玩家指南](/plugins/sfp-login/player) | 玩家 | 注册、登录、改密码、找回密码、二步验证 |
-| [腐竹手册：安装](/plugins/sfp-login/admin/install) | 腐竹 | 装代理插件、选数据库、选工作模式 |
-| [腐竹手册：配置](/plugins/sfp-login/admin/config) | 腐竹 | 逐项配置说明 |
-| [腐竹手册：命令与权限](/plugins/sfp-login/admin/commands) | 腐竹 / 管理 | 玩家命令、管理命令、权限节点 |
-| [腐竹手册：排错](/plugins/sfp-login/admin/troubleshoot) | 腐竹 | 卡等待服、运行库下载失败、配置不生效 |
 
 ## 架构一眼看懂
 

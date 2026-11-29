@@ -4,12 +4,29 @@ title: 插件文档
 sidebar_label: 插件文档总览
 ---
 
+import ManualSwitch, {icons} from '@site/src/components/ManualSwitch';
+
 服务器自研与自用的插件文档都收在这里。每个插件分成两份：**玩家手册**讲怎么玩，**腐竹手册**讲怎么装、怎么配、怎么排错。
 
-| 插件 | 是什么 | 版本 | 文档 |
-| --- | --- | --- | --- |
-| **SFP-main** | 星落平原整合插件：主菜单、传送、自动扫地、垃圾桶、连锁挖矿、假人、Tab/计分板、处罚系统 | 2.16.8 | [玩家手册](/plugins/sfp-main/player) · [腐竹手册](/plugins/sfp-main/admin) |
-| **SFP-login** | 登录认证框架（基于 HyperZoneLogin）：离线注册登录、正版验证、Floodgate 基岩版、邮箱找回、TOTP 二步验证 | 跟随 HyperZoneLogin 主线 | [玩家指南](/plugins/sfp-login/player) · [腐竹手册](/plugins/sfp-login/admin/install) |
+## 选择插件
+
+<ManualSwitch
+  items={[
+    {
+      title: 'SFP-main',
+      desc: '星落平原整合插件 2.16.8：主菜单、传送、自动扫地、垃圾桶、连锁挖矿、假人、Tab/计分板、处罚系统。',
+      to: '/plugins/sfp-main',
+      icon: icons.plugin,
+      primary: true,
+    },
+    {
+      title: 'SFP-login',
+      desc: '登录认证框架（HyperZoneLogin fork）：离线注册登录、正版验证、Floodgate 基岩版、邮箱找回、TOTP 二步验证。',
+      to: '/plugins/sfp-login',
+      icon: icons.login,
+    },
+  ]}
+/>
 
 ## 两份手册怎么选
 
