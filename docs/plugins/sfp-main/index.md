@@ -4,7 +4,9 @@ title: SFP-main 总览
 sidebar_label: 插件总览
 ---
 
-**SFP-main（星落平原整合插件）** 是一个 Paper 原生插件，把服务器最常用的几件小事收进一套配置：一个主菜单 ⬅️
+import ManualSwitch, {icons} from '@site/src/components/ManualSwitch';
+
+**SFP-main（星落平原整合插件）** 是一个 Paper 原生插件，把服务器最常用的几件小事收进一套配置：
 
 - 一个统一主菜单 `/menu`，玩家不用记命令；
 - 自研传送系统（`/back` `/home` `/warp` `/tpa` `/rtp`），数据存 SQLite，重启不丢；
@@ -12,6 +14,28 @@ sidebar_label: 插件总览
 - 蹲下连锁挖矿、可驱动的假人、Tab 与计分板、处罚系统。
 
 当前版本 **2.16.8**，运行要求 **Paper 26.1+ / Java 25**。
+
+## 选择手册
+
+同一个插件，玩家和腐竹看的东西不一样，两种身份各有一本：
+
+<ManualSwitch
+  items={[
+    {
+      title: '玩家手册',
+      desc: '菜单怎么开、怎么回家、怎么传送、清扫与连锁挖矿怎么用，以及常见问题。',
+      to: '/plugins/sfp-main/player',
+      icon: icons.player,
+      primary: true,
+    },
+    {
+      title: '腐竹手册',
+      desc: '安装部署、逐项配置、权限节点、假人系统、处罚系统与数据备份排错。',
+      to: '/plugins/sfp-main/admin',
+      icon: icons.admin,
+    },
+  ]}
+/>
 
 ## 三条设计原则
 
@@ -58,5 +82,6 @@ sidebar_label: 插件总览
 
 ## 下一步
 
-- 想直接开玩：[玩家手册首页](/plugins/sfp-main/player)
-- 想部署到服务器：[安装与部署](/plugins/sfp-main/admin/install)
+- 刚拿到 jar、准备装到服上：[安装与部署](/plugins/sfp-main/admin/install)
+- 已经装好、想改某个行为：[配置文件](/plugins/sfp-main/admin/config)
+- 只是进来玩的：[玩家手册首页](/plugins/sfp-main/player)
