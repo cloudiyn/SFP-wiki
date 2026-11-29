@@ -1,0 +1,57 @@
+---
+slug: /plugins/sfp-login/admin/commands
+title: 命令与权限
+sidebar_label: 命令与权限
+---
+
+## 管理命令
+
+| 命令 | 作用 | 权限 |
+| --- | --- | --- |
+| `/hzl reload` | 重载配置与内部状态 | `hyperzonelogin.admin` |
+| `/hzl re` | 让玩家重新走一次认证 | 无（仅玩家本人可用） |
+| `/hzl uuid` | 打印玩家与档案（profile）信息 | `hyperzonelogin.admin` |
+
+`/hzl` 是 Brigadier 子命令树，没权限时子命令直接不可见，不是「提示无权限」。
+
+## 权限节点
+
+| 节点 | 默认 | 用途 |
+| --- | --- | --- |
+| `hyperzonelogin.admin` | OP | `/hzl reload`、`/hzl uuid` |
+
+其余功能（登录、注册、改密码、邮箱、TOTP）**不需要权限节点**，登录前人人可用——这是登录插件的特性，权限插件此时还没法起作用。
+
+## 玩家命令速查
+
+| 命令 | 用法 |
+| --- | --- |
+| `/register <密码>` | 注册 |
+| `/login <密码>` | 登录 |
+| `/login <密码> <验证码>` | 带 TOTP 登录 |
+| `/login as <ID> <密码>` | 以指定 ID 登录 |
+| `/changepassword <旧> <新>` | 改密码 |
+| `/logout` | 退出登录 |
+| `/unregister <密码>` | 注销 |
+| `/email add <邮箱>` | 绑邮箱 |
+| `/email change <新邮箱>` | 换绑 |
+| `/email show` | 查看绑定 |
+| `/email code` | 发验证码 |
+| `/email recovery <验证码>` | 验证并进入改密窗口 |
+| `/email setpassword <新密码>` | 设新密码 |
+| `/totp add` | 开始绑定二步验证 |
+| `/totp confirm <码>` | 确认绑定 |
+| `/totp remove <码>` | 解绑 |
+| `/hzl re` | 重新认证 |
+
+逐条说明见[玩家指南](/docs/plugins/sfp-login/player)。
+
+## 常用后台操作
+
+| 场景 | 做法 |
+| --- | --- |
+| 改配置后生效 | `/hzl reload`；改数据库、模块 jar、模式切换要重启代理 |
+| 查玩家档案 | `/hzl uuid <玩家>` |
+| 玩家被锁 | 等 `login.block-seconds`，或临时调小该值后 reload |
+| 玩家手机丢了要解 TOTP | 让他用 `/totp remove`（需要动态码）；不行就改库或让 `totp.enabled: false` 后 reload |
+| 迁移旧数据 | 装 `hzl-data-merge`，跑迁移，完成后关掉 `modules.dataMerge` |
