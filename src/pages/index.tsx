@@ -121,7 +121,100 @@ export default function Home(): React.ReactElement {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-6 pb-8">
+        <section className="mx-auto max-w-6xl px-6 pt-6 pb-10">
+          <div className="grid gap-8 rounded-2xl border border-slate-200 bg-slate-50 p-7 sm:p-8 lg:grid-cols-[1.1fr_1fr] lg:items-center dark:border-slate-800 dark:bg-slate-950/60">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+                必读 · 进服前
+              </span>
+              <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                两分钟进服
+              </h2>
+              <p className="mt-3 text-slate-600 dark:text-slate-300">
+                服务器地址不放在首页，先把下面三件事做完。尤其是第一条 ——
+                <Link to="/guide/rules" className="font-semibold text-red-600! hover:no-underline! dark:text-red-400!">
+                  读完守则再进服
+                </Link>
+                ，大多数处罚都是没读守则踩出来的。
+              </p>
+              <ol className="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-400">
+                <li className="flex gap-3">
+                  <span className="mt-0.5 text-red-600 dark:text-red-400">①</span>
+                  <span>
+                    读完
+                    <Link to="/guide/rules" className="font-medium text-blue-600! hover:no-underline! dark:text-blue-400!">
+                      玩家游玩守则
+                    </Link>
+                    ：辱骂刷屏、开挂偷家、资源垄断都在里面
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-0.5 text-red-600 dark:text-red-400">②</span>
+                  <span>
+                    选一种
+                    <Link to="/guide/play/login" className="font-medium text-blue-600! hover:no-underline! dark:text-blue-400!">
+                      登录方式
+                    </Link>
+                    （离线 / 正版 / LittleSkin），第一次进服设置二次密码
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-0.5 text-red-600 dark:text-red-400">③</span>
+                  <span>
+                    到
+                    <Link to="/guide/play/join" className="font-medium text-blue-600! hover:no-underline! dark:text-blue-400!">
+                      进服地址
+                    </Link>
+                    页拿地址，主线路卡顿就换备用线路
+                  </span>
+                </li>
+              </ol>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  to="/guide/rules"
+                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white! shadow-md shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700 hover:no-underline!">
+                  先读玩家游玩守则
+                  <span aria-hidden>→</span>
+                </Link>
+                <Link
+                  to="/guide/play/join"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700! transition hover:border-blue-400 hover:text-blue-600! hover:no-underline! dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200! dark:hover:border-blue-500 dark:hover:text-blue-400!">
+                  我已读完，去拿地址
+                </Link>
+              </div>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">这四条最容易踩</h3>
+              <ul className="mt-4 list-none space-y-3 pl-0 text-sm text-slate-600 dark:text-slate-400">
+                <li className="flex items-center justify-between gap-3">
+                  <span>辱骂、刷屏、引战</span>
+                  <span className="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">1 级</span>
+                </li>
+                <li className="flex items-center justify-between gap-3">
+                  <span>偷东西、无故杀人</span>
+                  <span className="shrink-0 rounded-md bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-950 dark:text-amber-300">2 级</span>
+                </li>
+                <li className="flex items-center justify-between gap-3">
+                  <span>开挂、恶性 bug、资源垄断</span>
+                  <span className="shrink-0 rounded-md bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-800 dark:bg-orange-950 dark:text-orange-300">3 级</span>
+                </li>
+                <li className="flex items-center justify-between gap-3">
+                  <span>现实货币交易、违法言论</span>
+                  <span className="shrink-0 rounded-md bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800 dark:bg-red-950 dark:text-red-300">4 级</span>
+                </li>
+              </ul>
+              <Link
+                to="/guide/rules"
+                className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-blue-600! hover:no-underline! dark:text-blue-400!">
+                完整处罚标准
+                <span aria-hidden>→</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-6 pb-16">
           <div className="grid gap-6 lg:grid-cols-3">
             {sections.map((s) => (
               <div
@@ -163,53 +256,6 @@ export default function Home(): React.ReactElement {
                 </Link>
               </div>
             ))}
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-6xl px-6 py-16">
-          <div className="grid gap-10 rounded-2xl border border-slate-200 bg-slate-50 p-8 lg:grid-cols-2 lg:items-center dark:border-slate-800 dark:bg-slate-950/60">
-            <div>
-              <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-                两分钟进服
-              </h2>
-              <p className="mt-4 text-slate-600 dark:text-slate-300">
-                安装好客户端、登录账号后，在「多人游戏 → 添加服务器」里填入下面的地址就能进服。
-                服务器同时支持离线、正版与 LittleSkin 登录。
-              </p>
-              <ul className="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-400">
-                <li className="flex gap-3">
-                  <span className="mt-0.5 text-blue-600 dark:text-blue-400">①</span>
-                  <span>
-                    先读一遍
-                    <Link to="/guide/rules" className="text-blue-600 dark:text-blue-400">
-                      玩家游玩守则
-                    </Link>
-                    ，避免开局就违规
-                  </span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="mt-0.5 text-blue-600 dark:text-blue-400">②</span>
-                  按登录方式登录，首次进入设置二次密码
-                </li>
-                <li className="flex gap-3">
-                  <span className="mt-0.5 text-blue-600 dark:text-blue-400">③</span>
-                  填入服务器地址，进服开玩
-                </li>
-              </ul>
-              <Link
-                to="/guide/play/join"
-                className="mt-8 inline-flex items-center gap-2 font-semibold text-blue-600! hover:no-underline! dark:text-blue-400!">
-                查看登录与进服文档
-                <span aria-hidden>→</span>
-              </Link>
-            </div>
-            <pre className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900 p-6 text-sm leading-relaxed text-slate-100 shadow-xl">
-              <code>{`# 主线路
-starfallplain.cn
-
-# 主线路卡顿时用备用线路
-mc.u616150.nyat.app`}</code>
-            </pre>
           </div>
         </section>
 
