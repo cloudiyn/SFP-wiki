@@ -121,8 +121,8 @@ export default function Home(): React.ReactElement {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-6 pt-6 pb-10">
-          <div className="grid gap-8 rounded-2xl border border-slate-200 bg-slate-50 p-7 sm:p-8 lg:grid-cols-[1.1fr_1fr] lg:items-center dark:border-slate-800 dark:bg-slate-950/60">
+        <section className="mx-auto max-w-4xl px-6 pt-6 pb-10">
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-7 sm:p-8 dark:border-slate-800 dark:bg-slate-950/60">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
@@ -170,46 +170,14 @@ export default function Home(): React.ReactElement {
                   </span>
                 </li>
               </ol>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8">
                 <Link
                   to="/guide/rules"
                   className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white! shadow-md shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700 hover:no-underline!">
                   先读玩家游玩守则
                   <span aria-hidden>→</span>
                 </Link>
-                <Link
-                  to="/guide/play/join"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700! transition hover:border-blue-400 hover:text-blue-600! hover:no-underline! dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200! dark:hover:border-blue-500 dark:hover:text-blue-400!">
-                  我已读完，去拿地址
-                </Link>
               </div>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">这四条最容易踩</h3>
-              <ul className="mt-4 list-none space-y-3 pl-0 text-sm text-slate-600 dark:text-slate-400">
-                <li className="flex items-center justify-between gap-3">
-                  <span>辱骂、刷屏、引战</span>
-                  <span className="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">1 级</span>
-                </li>
-                <li className="flex items-center justify-between gap-3">
-                  <span>偷东西、无故杀人</span>
-                  <span className="shrink-0 rounded-md bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-950 dark:text-amber-300">2 级</span>
-                </li>
-                <li className="flex items-center justify-between gap-3">
-                  <span>开挂、恶性 bug、资源垄断</span>
-                  <span className="shrink-0 rounded-md bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-800 dark:bg-orange-950 dark:text-orange-300">3 级</span>
-                </li>
-                <li className="flex items-center justify-between gap-3">
-                  <span>现实货币交易、违法言论</span>
-                  <span className="shrink-0 rounded-md bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800 dark:bg-red-950 dark:text-red-300">4 级</span>
-                </li>
-              </ul>
-              <Link
-                to="/guide/rules"
-                className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-blue-600! hover:no-underline! dark:text-blue-400!">
-                完整处罚标准
-                <span aria-hidden>→</span>
-              </Link>
             </div>
           </div>
         </section>
