@@ -13,7 +13,7 @@ import ManualSwitch, {icons} from '@site/src/components/ManualSwitch';
 - 定时自动清扫地面掉落物，清扫物默认进垃圾桶可随时取回；
 - 蹲下连锁挖矿、可驱动的假人、Tab 与计分板、处罚系统。
 
-当前版本 **2.16.8**，运行要求 **Paper 26.1+ / Java 25**。
+运行要求 **Paper 26.1+ / Java 25**。
 
 ## 选择手册
 

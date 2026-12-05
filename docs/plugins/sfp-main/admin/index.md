@@ -50,6 +50,6 @@ sidebar_label: 腐竹手册首页
 | `/sfp player help` | 假人 39 个子命令 | `sfpmenu.bot` |
 | `/sfpcheck <ID 或玩家>` | 查处罚记录 | `sfpmenu.punish.check` |
 
-## 版本
+## 版本与兼容性
 
-本文档对应 **SFP-main 2.16.8**。插件仍在快速迭代，26.3 官方目前只有 beta 构建 —— 生产环境先在测试服过一遍。
+插件仍在快速迭代，26.3 官方目前只有 beta 构建 —— 生产环境先在测试服过一遍。

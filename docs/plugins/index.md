@@ -14,7 +14,7 @@ import ManualSwitch, {icons} from '@site/src/components/ManualSwitch';
   items={[
     {
       title: 'SFP-main',
-      desc: '星落平原整合插件 2.16.8：主菜单、传送、自动扫地、垃圾桶、连锁挖矿、假人、Tab/计分板、处罚系统。',
+      desc: '星落平原整合插件：主菜单、传送、自动扫地、垃圾桶、连锁挖矿、假人、Tab/计分板、处罚系统。',
       to: '/plugins/sfp-main',
       icon: icons.plugin,
       primary: true,
