@@ -62,6 +62,25 @@ npm run build -- --bundle-analyzer  # 打开包体积分析页
 1. `npm start` 下用 `curl` 抓页面抓不到正文——开发服务器只返回客户端渲染的壳，正文由浏览器 JS 渲染；要看真实 HTML 得 `npm run build` 后看 `build/`。
 2. 搜索框在 `npm start` 下提示 *The search index is only available when you run docusaurus build!*，属正常，搜索索引只在构建时生成。
 
+## 部署（宝塔 Git，deploy 分支）
+
+生产站在 `docs.starfallplain.cn`（阿里云杭州，备案在江苏，所以不能上 GitHub Pages / Cloudflare）。走「本地构建 → 推 `deploy` 分支 → 宝塔 Webhook 拉取」这条路，服务器不装 Node、不跑构建。
+
+```bash
+bash scripts/publish-deploy.sh   # npm run build + force push 到 deploy 分支
+```
+
+服务器端只需一条部署脚本：
+
+```bash
+git fetch origin deploy
+git reset --hard origin/deploy
+```
+
+`deploy` 分支是单提交 + force push，所以必须 `reset` 不能 `pull`。建站、Webhook、nginx（含 `/.git/` 拒绝访问与缓存策略）的完整步骤见 [deploy/baota-git.md](deploy/baota-git.md)。
+
+> 注意：宝塔一个域名只能挂一个站点，同域名建 Git 站点要先备份并删除旧站，SSL 需要重新配置。
+
 ## 目录结构
 
 ```text
@@ -90,6 +109,8 @@ npm run build -- --bundle-analyzer  # 打开包体积分析页
 ├─ sidebars.ts                  # 游玩文档侧边栏
 ├─ sidebars.plugins.ts          # 插件文档侧边栏
 ├─ sidebars.mod.ts              # 镜像文档侧边栏
+├─ scripts/publish-deploy.sh     # 构建并 force push 到 deploy 分支
+├─ deploy/baota-git.md           # 宝塔 Git 部署步骤与 nginx 片段
 └─ package.json
 ```
 
@@ -192,7 +213,7 @@ npx docusaurus swizzle @docusaurus/theme-classic Footer --wrap --typescript
 - **加插件文档**：在 `docs/plugins/` 下新建并加进 `sidebars.plugins.ts` 的 `pluginsSidebar`。
 - **加镜像文档**：放到 `docs/mod/` 下，`modSidebar` 用的是 autogenerate，会自动收录。
 - **改导航/页脚/站点名**：`docusaurus.config.ts` 的 `title`、`tagline`、`url`、`themeConfig.navbar`、`themeConfig.footer`。
-- **改服务器地址/种子等事实信息**：`docs/guide/play/join.md`、`docs/guide/features/index.md`，首页 `src/pages/index.tsx` 里也有一份进服地址，记得同步。
+- **改服务器地址/种子等事实信息**：`docs/guide/play/join.md`、`docs/guide/features/index.md`；首页只做进服引导，不直接展示地址。
 - **改配色**：`src/css/custom.css` 顶部的 `--ifm-color-primary` 系列变量。
 - **改首页**：`src/pages/index.tsx`（纯 Tailwind 写法，三个板块入口卡片在顶部 `sections` 数组里，滚动图在 `gallery` 数组里）。
 - **换 logo / 图标**：覆盖 `static/img/logo.png`、`static/img/favicon.png` 即可，尺寸与用途见上面「首页与页脚」。

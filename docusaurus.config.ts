@@ -128,6 +128,12 @@ const config: Config = {
           label: '服务器主页',
           position: 'right',
         },
+        {
+          href: 'https://github.com/cloudiyn/SFP-wiki',
+          label: 'GitHub',
+          position: 'right',
+          className: 'navbar-gh',
+        },
       ],
     },
     footer: {
