@@ -61,7 +61,6 @@ const sections: Section[] = [
 const gallery = [
   {src: '/img/gallery/anniversary-front.webp', alt: '星落平原一周年合影（正面）', caption: '一周年合影 · 正面'},
   {src: '/img/gallery/anniversary-side.webp', alt: '星落平原一周年合影（侧面）', caption: '一周年合影 · 侧面'},
-  {src: '/img/gallery/castle.webp', alt: '服务器主城与城墙夜景', caption: '主城城墙'},
   {src: '/img/gallery/group.webp', alt: '玩家在主城台阶前的合影', caption: '玩家合影'},
 ];
 
@@ -222,7 +221,7 @@ mc.u616150.nyat.app`}</code>
               className="mx-auto h-24 w-auto sm:h-32"
             />
             <p className="mt-4 text-slate-600 dark:text-slate-300">
-              一周年合影、主城城墙、一起盖过的建筑 —— 都是服务器里真实的画面。
+              一周年合影、一起盖过的建筑 —— 都是服务器里真实的画面。
             </p>
           </div>
           <div className="sfp-marquee mt-10 overflow-hidden">

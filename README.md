@@ -84,7 +84,7 @@ npm run build -- --bundle-analyzer  # 打开包体积分析页
 │  ├─ theme/Footer/index.tsx    # 包裹默认页脚，追加备案号条
 │  └─ pages/                    # index.tsx（板块选择页）/ about.md
 ├─ static/img/                  # logo.png、favicon.png、beian-emblem.png、anniversary-banner.png
-│  └─ gallery/                  # 首页「服务器掠影」的四张实拍图
+│  └─ gallery/                  # 首页「服务器掠影」的三张实拍图
 ├─ plugins/postcss-tailwindcss-loader/   # 把 Tailwind 接进 Docusaurus 的 PostCSS 管线
 ├─ docusaurus.config.ts         # 站点配置（三个 docs 实例）
 ├─ sidebars.ts                  # 游玩文档侧边栏
@@ -165,7 +165,7 @@ npx docusaurus swizzle @docusaurus/theme-classic Footer --wrap --typescript
 
 **服务器掠影（首页滚动图）**：图片在 `static/img/gallery/`，列表写在 `src/pages/index.tsx` 顶部的 `gallery` 数组里（src / alt / caption）。横向无限滚动靠 CSS 实现：`.sfp-marquee-track` 把同一组图渲染两遍，`@keyframes sfp-marquee` 位移 `-50%`；每张图用 `margin-right` 而不是 `gap`，这样两遍之间没有半个间距，循环才看不出接缝。鼠标悬停暂停，`prefers-reduced-motion` 下不滚动，两端用 `mask-image` 渐隐。
 
-换图时保持 16:9（368×207 会裁切），建议长边 ≤ 1600px 并存成 WebP，四张合计几百 KB 即可。右下角有「暂停滚动 / 继续滚动」按钮（`aria-pressed` + `.is-paused`），键盘也能停，满足 WCAG 2.2.2。
+换图时保持 16:9（368×207 会裁切），建议长边 ≤ 1600px 并存成 WebP，三张合计几百 KB 即可。右下角有「暂停滚动 / 继续滚动」按钮（`aria-pressed` + `.is-paused`），键盘也能停，满足 WCAG 2.2.2。
 
 ## 可访问性与可读性
 
