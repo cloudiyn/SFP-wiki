@@ -170,7 +170,7 @@ sidebar_label: 插件指南
 
 ## 八、森罗酒馆：种葡萄、酿酒、调鸡尾酒
 
-服务器已装 **KaleidoscopeTavern**（实际 jar 为 `1.0.2`，前置 CraftEngine），接受资源包后原版客户端就能玩，不需要装模组。整条链路是
+服务器已装 **KaleidoscopeTavern**（实际 jar 为 `1.0.2`，前置 CraftEngine），接受资源包后原版客户端就能玩，不需要装模组。完整玩法见[森罗酒馆玩家Wiki](/guide/play/tavern)。整条链路是
 **葡萄藤 → 藤架 → 葡萄 → 果盆榨汁 → 酒桶发酵 → 龙头接酒 → 雪克杯调酒**。
 
 :::tip 30 秒起步

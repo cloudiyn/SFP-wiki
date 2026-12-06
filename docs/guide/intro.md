@@ -21,6 +21,7 @@ sidebar_label: 介绍
 | [登录方式](/guide/play/login) | 第一次进服 | 离线 / 正版 / LittleSkin 三种登录 |
 | [进服地址](/guide/play/join) | 第一次进服 | 主线路与备用线路 |
 | [服务器插件指南](/guide/play/plugins) | 进服之后 | 菜单传送、领地、乐器、听歌等玩家可用插件 |
+| [森罗酒馆](/guide/play/tavern) | 想酿酒 | 种葡萄、榨汁、发酵、接酒、调鸡尾酒 |
 | [本服特色](/guide/features) | 想了解服务器 | 种子、玩家决策制度、举报制度 |
 
 ## 关于本服
