@@ -10,7 +10,18 @@ const sidebars: SidebarsConfig = {
       label: '游玩前看我',
       collapsible: true,
       collapsed: false,
-      items: ['play/login', 'play/join', 'play/plugins', 'play/tavern'],
+      items: [
+        'play/login',
+        'play/join',
+        {
+          type: 'category',
+          label: '插件指南',
+          collapsible: true,
+          collapsed: true,
+          link: {type: 'doc', id: 'play/plugins'},
+          items: ['play/tavern'],
+        },
+      ],
     },
     {
       type: 'category',
