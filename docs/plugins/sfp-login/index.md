@@ -56,7 +56,7 @@ SFP-login 装在 Velocity 代理上，管登录与代理层防护。两者互不
 ```mermaid
 flowchart LR
     P[玩家客户端] --> V[Velocity 代理]
-    V --> M[主插件 hyperzonelogin]
+    V --> M[主插件 sfplogin]
     M --> A1[认证模块<br/>auth-offline / auth-yggd / auth-floodgate]
     M --> A2[可选模块<br/>safe / profile-skin / data-merge]
     M --> W[等待服 / Limbo]
@@ -70,7 +70,7 @@ flowchart LR
 
 | 模块 | 插件 id | 作用 |
 | --- | --- | --- |
-| 主插件 | `hyperzonelogin` | 流程编排、数据库、档案、文案、`/hzl` 命令 |
+| 主插件 | `sfplogin` | 流程编排、数据库、档案、文案、`/sfplogin` 命令 |
 | 离线认证 | `hzl-auth-offline` | 本地账号注册登录、邮箱找回、TOTP、短期会话 |
 | 正版认证 | `hzl-auth-yggd` | Yggdrasil（Mojang / LittleSkin / Ely.by / 自建） |
 | 基岩版认证 | `hzl-auth-floodgate` | 识别 Floodgate 玩家，免密放行 |
@@ -89,5 +89,5 @@ flowchart LR
 | 可选前置 | LimboAPI（等待服）、Floodgate（基岩版） |
 
 :::warning 第一次启动需要外网
-主插件是**普通 jar**，不含第三方运行库。首次启动时会把 Configurate、Exposed、JDBC 驱动、Hikari、Kotlin 运行库等下载到 `plugins/hyperzonelogin/libs/`。内网 / 无外网的机器要先手动填好这个目录，见[安装](/plugins/sfp-login/admin/install#运行库缓存)。
+主插件是**普通 jar**，不含第三方运行库。首次启动时会把 Configurate、Exposed、JDBC 驱动、Hikari、Kotlin 运行库等下载到 `plugins/sfplogin/libs/`。内网 / 无外网的机器要先手动填好这个目录，见[安装](/plugins/sfp-login/admin/install#运行库缓存)。
 :::

@@ -28,7 +28,7 @@ sidebar_label: 玩家指南
 | `/changepassword <旧密码> <新密码>` | 改密码 |
 | `/logout` | 退出登录（下次进来要重新登） |
 | `/unregister <密码>` | 注销账号（数据保留，慎用） |
-| `/hzl re` | 重新走一次认证流程 |
+| `/sfplogin re` | 重新走一次认证流程 |
 
 ### 邮箱：找回密码用
 

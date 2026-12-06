@@ -8,17 +8,17 @@ sidebar_label: 命令与权限
 
 | 命令 | 作用 | 权限 |
 | --- | --- | --- |
-| `/hzl reload` | 重载配置与内部状态 | `hyperzonelogin.admin` |
-| `/hzl re` | 让玩家重新走一次认证 | 无（仅玩家本人可用） |
-| `/hzl uuid` | 打印玩家与档案（profile）信息 | `hyperzonelogin.admin` |
+| `/sfplogin reload` | 重载配置与内部状态 | `hyperzonelogin.admin` |
+| `/sfplogin re` | 让玩家重新走一次认证 | 无（仅玩家本人可用） |
+| `/sfplogin uuid` | 打印玩家与档案（profile）信息 | `hyperzonelogin.admin` |
 
-`/hzl` 是 Brigadier 子命令树，没权限时子命令直接不可见，不是「提示无权限」。
+`/sfplogin` 是 Brigadier 子命令树，没权限时子命令直接不可见，不是「提示无权限」。
 
 ## 权限节点
 
 | 节点 | 默认 | 用途 |
 | --- | --- | --- |
-| `hyperzonelogin.admin` | OP | `/hzl reload`、`/hzl uuid` |
+| `hyperzonelogin.admin` | OP | `/sfplogin reload`、`/sfplogin uuid` |
 
 其余功能（登录、注册、改密码、邮箱、TOTP）**不需要权限节点**，登录前人人可用——这是登录插件的特性，权限插件此时还没法起作用。
 
@@ -42,7 +42,7 @@ sidebar_label: 命令与权限
 | `/totp add` | 开始绑定二步验证 |
 | `/totp confirm <码>` | 确认绑定 |
 | `/totp remove <码>` | 解绑 |
-| `/hzl re` | 重新认证 |
+| `/sfplogin re` | 重新认证 |
 
 逐条说明见[玩家指南](/plugins/sfp-login/player)。
 
@@ -50,8 +50,8 @@ sidebar_label: 命令与权限
 
 | 场景 | 做法 |
 | --- | --- |
-| 改配置后生效 | `/hzl reload`；改数据库、模块 jar、模式切换要重启代理 |
-| 查玩家档案 | `/hzl uuid <玩家>` |
+| 改配置后生效 | `/sfplogin reload`；改数据库、模块 jar、模式切换要重启代理 |
+| 查玩家档案 | `/sfplogin uuid <玩家>` |
 | 玩家被锁 | 等 `login.block-seconds`，或临时调小该值后 reload |
 | 玩家手机丢了要解 TOTP | 让他用 `/totp remove`（需要动态码）；不行就改库或让 `totp.enabled: false` 后 reload |
 | 迁移旧数据 | 装 `hzl-data-merge`，跑迁移，完成后关掉 `modules.dataMerge` |

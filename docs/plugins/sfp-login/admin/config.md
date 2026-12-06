@@ -4,7 +4,7 @@ title: 配置说明
 sidebar_label: 配置
 ---
 
-所有配置文件都在代理的 `plugins/hyperzonelogin/` 下。首次启动自动生成，改完执行 `/hzl reload`（部分项要重启代理）。
+所有配置文件都在代理的 `plugins/sfplogin/` 下。首次启动自动生成，改完执行 `/sfplogin reload`（部分项要重启代理）。
 
 ## 文件地图
 
@@ -180,7 +180,7 @@ rememberRequestedServerDuringAuth: true
 :::danger 中文 ID 要改这里
 默认正则只允许字母数字下划线，**中文 ID 会被拦在门外**。要让中文 ID 进来，把 pattern 改成
 `^[\p{IsHan}A-Za-z0-9_]+$`
-（与 SFP-main 里家名/传送点名允许中文的规则一致）。改完 `/hzl reload`。
+（与 SFP-main 里家名/传送点名允许中文的规则一致）。改完 `/sfplogin reload`。
 :::
 
 ## 文案与语言

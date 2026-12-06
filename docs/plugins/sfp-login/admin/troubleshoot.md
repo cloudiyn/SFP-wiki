@@ -7,8 +7,8 @@ sidebar_label: 排错
 ## 先看这三处
 
 1. 代理控制台启动日志：主插件与各模块是否加载、运行库是否下载成功；
-2. `plugins/hyperzonelogin/` 下的配置文件是否都生成了；
-3. `/hzl uuid <玩家>` 能否查到档案。
+2. `plugins/sfplogin/` 下的配置文件是否都生成了；
+3. `/sfplogin uuid <玩家>` 能否查到档案。
 
 ## 症状对照表
 
@@ -18,9 +18,9 @@ sidebar_label: 排错
 | 连上就被踢「连接数过多」 | `safe.conf` 的 `ip-limit.max`（默认 3） | 调大 `ip-limit.max` 或设 0，reload |
 | 中文 ID 进不来 | `username.pattern` 默认只允许 ASCII | 改成 `^[\p{IsHan}A-Za-z0-9_]+$`，reload |
 | 登录成功但进不了目标服 | `try` 顺序 / 目标服名对不上；outpre 模式地址错 | 查 `velocity.toml` 与 `vserver-outpre.conf` |
-| 日志刷「下载失败」 | 无外网，运行库拉不下来 | 预置 `plugins/hyperzonelogin/libs/` |
+| 日志刷「下载失败」 | 无外网，运行库拉不下来 | 预置 `plugins/sfplogin/libs/` |
 | 模块没加载 | 缺主插件 jar，或版本不匹配 | 模块对主插件是硬依赖，缺一不可 |
-| 改配置没反应 | 没 reload / 该项要重启 | 先 `/hzl reload`，不行就重启代理 |
+| 改配置没反应 | 没 reload / 该项要重启 | 先 `/sfplogin reload`，不行就重启代理 |
 | 报「请确认你修改的是插件数据目录下的 auth-yggd/*.conf，且不要放在 auth-yggd/example 中」 | 正版入口文件放错层 | 把 .conf 移到 `auth-yggd/` 根下，别留在 `example` 子目录 |
 | 收不到找回邮件 | `delivery-mode` 还是 `LOG`；或 SMTP 账号密码错 | 先看控制台有没有验证码；再查 SMTP |
 | 数据库连不上 | MySQL 地址/账号错，或驱动没下载 | 看启动日志的 JDBC 报错；确认 libs 里有对应驱动 |
@@ -38,7 +38,7 @@ sidebar_label: 排错
 
 ### 运行库缓存
 
-`plugins/hyperzonelogin/libs/` 里应有 Configurate、Exposed、HikariCP、JDBC 驱动、Kotlin 运行库等。目录空或半空 = 首次下载中断，删掉目录重启让它重下，或从别的机器拷一份。
+`plugins/sfplogin/libs/` 里应有 Configurate、Exposed、HikariCP、JDBC 驱动、Kotlin 运行库等。目录空或半空 = 首次下载中断，删掉目录重启让它重下，或从别的机器拷一份。
 
 ### 数据库
 
@@ -59,6 +59,6 @@ sidebar_label: 排错
 :::tip 求助时带上这些
 1. 代理完整启动日志（从加载插件到监听端口）；
 2. `core.conf`（密码打码）与出问题那个模块的 conf；
-3. `/hzl uuid <玩家>` 的输出；
+3. `/sfplogin uuid <玩家>` 的输出；
 4. 玩家的客户端版本与登录方式（离线 / 正版 / 基岩版）。
 :::
