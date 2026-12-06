@@ -31,6 +31,7 @@ import ManualSwitch, {icons} from '@site/src/components/ManualSwitch';
 ## 两份手册怎么选
 
 :::tip 玩家看这里
+只想快速了解**服务器上有哪些玩家能用的插件、命令怎么输** —— 看[游玩文档 · 服务器插件指南](/guide/play/plugins)。
 想知道菜单怎么开、家怎么设、被扫地清掉的物品去哪找 —— 看 [SFP-main 玩家手册](/plugins/sfp-main/player)。
 进服登录、改密码、忘记密码 —— 看 [SFP-login 玩家指南](/plugins/sfp-login/player)。
 :::
