@@ -11,11 +11,12 @@ description: 关于星落平原与本站
 | --- | --- | --- |
 | **游玩文档** | [/guide](/guide) | 玩家守则、登录方式、进服地址、本服特色 |
 | **插件文档** | [/plugins](/plugins) | SFP-main 与 SFP-login 的玩家手册、腐竹手册 |
-| **镜像文档** | [/mod](/mod) | NeoForge 官方文档的中文镜像 |
+| **实用文档** | [/practical](/practical) | 0 基础 GitHub 贡献指南 + NeoForge 中文镜像 |
 
 - **必读优先**：[玩家游玩守则](/guide/rules) 放在游玩文档最前面，进服前请一定读完
 - **本地搜索**：三个板块共用一个索引，索引在构建时生成，离线可用，不依赖第三方服务
 - **暗色模式与 Mermaid**：右上角可切换明暗主题，文档里支持流程图与时序图
+- **参与贡献**：不用会编程，[GitHub 贡献指南](/practical/github) 从注册账号讲到提交 PR
 
 ## 关于服务器
 
@@ -36,7 +37,7 @@ sfp-wiki/
 ├─ docs/
 │  ├─ guide/             # 游玩文档（介绍 / 守则 / 游玩前看我 / 本服特色）
 │  ├─ plugins/           # 插件文档（SFP-main / SFP-login）
-│  └─ mod/               # 镜像文档（NeoForge）
+│  └─ practical/         # 实用文档（GitHub 贡献指南 / NeoForge 镜像）
 ├─ src/
 │  ├─ css/custom.css     # 主题变量与 Tailwind 引入
 │  └─ pages/             # 独立页面（首页 / 关于）
@@ -44,7 +45,7 @@ sfp-wiki/
 ├─ docusaurus.config.ts  # 站点配置（三个 docs 实例）
 ├─ sidebars.ts           # 游玩文档侧边栏
 ├─ sidebars.plugins.ts   # 插件文档侧边栏
-└─ sidebars.mod.ts       # 镜像文档侧边栏
+└─ sidebars.practical.ts # 实用文档侧边栏
 ```
 
 ## 原始文档

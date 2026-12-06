@@ -44,15 +44,16 @@ const sections: Section[] = [
     ],
   },
   {
-    title: '镜像文档',
-    desc: '为模组开发爱好者准备的中文镜像：NeoForge 官方文档的本地翻译版，离线可查。',
-    to: '/mod',
-    cta: '进入镜像文档',
+    title: '实用文档',
+    desc: '0 基础也能给仓库贡献内容：从网页改一处错别字，到本地预览、提交 PR；外加 NeoForge 中文镜像。',
+    to: '/practical',
+    cta: '进入实用文档',
     icon: 'M4 6h7v13H4zM13 6h7v13h-7zM4 3h16',
     accent: 'from-emerald-500 to-teal-500',
     links: [
-      {label: 'NeoForge 介绍', to: '/mod'},
-      {label: '注册表（Registries）', to: '/mod/neoforge/registries'},
+      {label: 'GitHub 贡献指南', to: '/practical/github'},
+      {label: 'NeoForge 中文文档', to: '/practical/mirror'},
+      {label: '注册表（Registries）', to: '/practical/mirror/registries'},
     ],
   },
 ];

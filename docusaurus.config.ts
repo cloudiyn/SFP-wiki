@@ -3,7 +3,7 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 // 三个独立的文档实例：游玩文档 /guide（preset 默认实例）、
-// 插件文档 /plugins、镜像文档 /mod（由下面的 plugins 提供）。
+// 插件文档 /plugins、实用文档 /practical（由下面的 plugins 提供）。
 // 每个实例有自己的目录与侧边栏文件，顶部导航按板块切换。
 const extraDocsPlugins = [
   {
@@ -14,10 +14,10 @@ const extraDocsPlugins = [
     showLastUpdateTime: false,
   },
   {
-    id: 'mod',
-    path: 'docs/mod',
-    routeBasePath: '/mod',
-    sidebarPath: './sidebars.mod.ts',
+    id: 'practical',
+    path: 'docs/practical',
+    routeBasePath: '/practical',
+    sidebarPath: './sidebars.practical.ts',
     showLastUpdateTime: false,
   },
 ];
@@ -51,6 +51,16 @@ const config: Config = {
   plugins: [
     './plugins/postcss-tailwindcss-loader',
     ...extraDocsPlugins.map((options) => ['@docusaurus/plugin-content-docs', options]),
+    // 旧的 /mod 路由已并入 /practical，保留重定向避免收藏与外链失效
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          {from: '/mod', to: '/practical/mirror'},
+          {from: '/mod/neoforge/registries', to: '/practical/mirror/registries'},
+        ],
+      },
+    ],
   ],
 
   presets: [
@@ -86,8 +96,8 @@ const config: Config = {
         searchResultLimits: 8,
         searchBarShortcutKeymap: 'ctrl+k',
         // 多文档实例：三个板块都进同一个搜索索引
-        docsRouteBasePath: ['/guide', '/plugins', '/mod'],
-        docsDir: ['docs/guide', 'docs/plugins', 'docs/mod'],
+        docsRouteBasePath: ['/guide', '/plugins', '/practical'],
+        docsDir: ['docs/guide', 'docs/plugins', 'docs/practical'],
       },
     ],
     '@docusaurus/theme-mermaid',
@@ -117,10 +127,10 @@ const config: Config = {
         },
         {
           type: 'docSidebar',
-          sidebarId: 'modSidebar',
-          docsPluginId: 'mod',
+          sidebarId: 'practicalSidebar',
+          docsPluginId: 'practical',
           position: 'left',
-          label: '镜像文档',
+          label: '实用文档',
         },
         {to: '/about', label: '关于', position: 'left'},
         {
@@ -158,7 +168,7 @@ const config: Config = {
         {
           title: '更多',
           items: [
-            {label: '镜像文档', to: '/mod'},
+            {label: '实用文档', to: '/practical'},
             {label: '关于本站', to: '/about'},
             {label: '服务器主页', href: 'https://starfallplain.cn'},
           ],

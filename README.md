@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- |
 | 游玩文档 | `docs/guide/` | `/guide` | `sidebars.ts` | 介绍、玩家守则、登录方式、进服地址、本服特色 |
 | 插件文档 | `docs/plugins/` | `/plugins` | `sidebars.plugins.ts` | SFP-main 与 SFP-login 的玩家手册 / 腐竹手册 |
-| 镜像文档 | `docs/mod/` | `/mod` | `sidebars.mod.ts` | NeoForge 官方文档的中文镜像 |
+| 实用文档 | `docs/practical/` | `/practical` | `sidebars.practical.ts` | 0 基础 GitHub 贡献指南 + NeoForge 官方文档中文镜像 |
 
 ## 技术栈
 
@@ -95,7 +95,9 @@ git reset --hard origin/deploy
 │  │  ├─ index.md               # 插件总览
 │  │  ├─ sfp-main/              # Paper 整合插件：player/ 玩家手册 + admin/ 腐竹手册
 │  │  └─ sfp-login/             # Velocity 登录插件：player.md + admin/
-│  ├─ mod/NeoForge Docs/        # 镜像文档（/mod），协作者维护
+│  ├─ practical/                # 实用文档（/practical）
+│  │  ├─ github/                # GitHub 贡献指南：注册、网页编辑、Desktop、本地预览、PR
+│  │  └─ mirror/                # NeoForge 中文镜像
 │  ├─ intro.mdx、tutorial-*/    # 协作者的模板示例，不在任何实例目录里，不参与构建
 ├─ src/
 │  ├─ css/custom.css            # 主题变量 + Tailwind 引入 + 备案栏/滚动动画样式
@@ -108,7 +110,7 @@ git reset --hard origin/deploy
 ├─ docusaurus.config.ts         # 站点配置（三个 docs 实例）
 ├─ sidebars.ts                  # 游玩文档侧边栏
 ├─ sidebars.plugins.ts          # 插件文档侧边栏
-├─ sidebars.mod.ts              # 镜像文档侧边栏
+├─ sidebars.practical.ts        # 实用文档侧边栏
 ├─ scripts/publish-deploy.sh     # 构建并 force push 到 deploy 分支
 ├─ deploy/baota-git.md           # 宝塔 Git 部署步骤与 nginx 片段
 └─ package.json
@@ -124,19 +126,19 @@ Docusaurus 的 preset 只允许一个 `docs` 配置，所以：
   docs: {path: 'docs/guide', routeBasePath: '/guide', sidebarPath: './sidebars.ts'}
   ```
 
-- **插件文档 / 镜像文档**在 `plugins` 里各挂一个 `@docusaurus/plugin-content-docs`，分别用 id `plugins`、`mod`。
+- **插件文档 / 实用文档**在 `plugins` 里各挂一个 `@docusaurus/plugin-content-docs`，分别用 id `plugins`、`practical`。
 
 三条必须记住的规则：
 
-1. **slug 是相对 `routeBasePath` 的**。目录首页要写成 `slug: /`（得到 `/guide`、`/plugins`、`/mod`），子页写 `slug: /rules`（得到 `/guide/rules`）。写成 `/guide/rules` 会得到 `/guide/guide/rules`。
+1. **slug 是相对 `routeBasePath` 的**。目录首页要写成 `slug: /`（得到 `/guide`、`/plugins`、`/practical`），子页写 `slug: /rules`（得到 `/guide/rules`）。写成 `/guide/rules` 会得到 `/guide/guide/rules`。
 2. **导航栏的 `docSidebar` 指向非默认实例时要写 `docsPluginId`**，否则 SSG 报 `Can't find any sidebar with id "xxx" in version current`。
 3. **侧边栏文件一个实例一份**：同一个文件里塞别的实例的文档 id 会校验失败。
 
 本地搜索插件同样要按实例配置，否则只有 `/guide` 会被索引：
 
 ```ts
-docsRouteBasePath: ['/guide', '/plugins', '/mod'],
-docsDir: ['docs/guide', 'docs/plugins', 'docs/mod'],
+docsRouteBasePath: ['/guide', '/plugins', '/practical'],
+docsDir: ['docs/guide', 'docs/plugins', 'docs/practical'],
 ```
 
 ## 仓库里还有一份协作者搭的脚手架
@@ -145,7 +147,7 @@ docsDir: ['docs/guide', 'docs/plugins', 'docs/mod'],
 
 | 保留的东西 | 位置 | 为什么不上线 |
 | --- | --- | --- |
-| 示例文档 | `docs/intro.mdx`、`docs/tutorial-basics/`、`docs/tutorial-extras/` | 三个文档实例只扫描 `docs/guide`、`docs/plugins`、`docs/mod`，这些文件不在扫描范围内，自然不会构建 |
+| 示例文档 | `docs/intro.mdx`、`docs/tutorial-basics/`、`docs/tutorial-extras/` | 三个文档实例只扫描 `docs/guide`、`docs/plugins`、`docs/practical`，这些文件不在扫描范围内，自然不会构建 |
 | 原始首页 | `src/pages/_scaffold/{index.js,index.module.css,markdown-page.mdx}` | 会和 `src/pages/index.tsx` 抢 `/` 路由；`_` 开头的目录 Docusaurus 不参与构建 |
 | 原始配置 | `docusaurus.config.js`、`sidebars.js` | Docusaurus 优先读 `.ts`，这两个不会被加载，留作参考 |
 | 博客示例 | `blog/` | 配置里 `blog: false` |
@@ -171,6 +173,32 @@ docs/plugins/
 ```
 
 内容取自两个仓库的源码与配置默认值（克隆在 `.tmp/repos/`，不提交）：SFP-main 的 `features.md`、`玩家说明.md`、`src/main/resources/*.yml`；SFP-login 的各个 `*Config.kt` 与模块 README。改插件版本后记得同步版本号与默认值。
+
+## 实用文档（docs/practical → /practical）
+
+面向两类人：想给仓库补内容、但没碰过 GitHub 的玩家，以及想写 NeoForge 模组的开发者。
+
+```text
+docs/practical/
+├─ index.md                    # 实用文档总览（/practical）
+├─ github/                     # GitHub 贡献指南
+│  ├─ index.md                 # 指南总览、三条贡献路线
+│  ├─ start.md                 # 5 分钟改第一篇（网页版）
+│  ├─ account.md               # 注册、邮箱验证、隐私、2FA
+│  ├─ web-edit.md              # 网页编辑完整流程
+│  ├─ desktop.md               # GitHub Desktop 本地流程
+│  ├─ local.md                 # Node.js 本地预览与构建
+│  ├─ markdown.md              # 本仓库的写作约定（front matter / slug / 组件）
+│  ├─ pr.md                    # Commit、PR、评审、冲突
+│  └─ faq.md                   # 404、Fork 落后、权限 403、大文件等
+└─ mirror/                     # NeoForge 中文镜像
+   ├─ index.md                 # 镜像总览（/practical/mirror）
+   └─ registries.md            # 注册表
+```
+
+侧边栏 `sidebars.practical.ts` 分成「GitHub 贡献指南」「镜像文档」两个分类，全部显式列出，不走 autogenerate。
+
+> 外部贡献者只能给 **Public** 仓库提 PR。仓库仍是 Private 时，贡献指南里的 Fork / 网页编辑流程走不通，需要维护者改成公开，或把贡献者加为 Collaborator。
 
 ## 首页与页脚
 
@@ -211,7 +239,7 @@ npx docusaurus swizzle @docusaurus/theme-classic Footer --wrap --typescript
 
 - **加游玩文档**：在 `docs/guide/` 下新建 `.md`，然后把 id 加进 `sidebars.ts` 的 `guideSidebar`。
 - **加插件文档**：在 `docs/plugins/` 下新建并加进 `sidebars.plugins.ts` 的 `pluginsSidebar`。
-- **加镜像文档**：放到 `docs/mod/` 下，`modSidebar` 用的是 autogenerate，会自动收录。
+- **加实用文档**：贡献指南放 `docs/practical/github/`，加进 `sidebars.practical.ts` 的 `practicalSidebar`；镜像文档放 `docs/practical/mirror/`，目前显式列在侧边栏（新增页面要补 `items`）。
 - **改导航/页脚/站点名**：`docusaurus.config.ts` 的 `title`、`tagline`、`url`、`themeConfig.navbar`、`themeConfig.footer`。
 - **改服务器地址/种子等事实信息**：`docs/guide/play/join.md`、`docs/guide/features/index.md`；首页只做进服引导，不直接展示地址。
 - **改配色**：`src/css/custom.css` 顶部的 `--ifm-color-primary` 系列变量。
