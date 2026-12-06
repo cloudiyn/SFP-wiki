@@ -108,7 +108,7 @@ rememberRequestedServerDuringAuth: true
 | 邮箱 | `email.recovery-cooldown` | 120 | 两次发码间隔（秒） |
 | 邮箱 | `email.max-verify-attempts` | 3 | 单个码允许错几次 |
 | 邮箱 | `email.reset-window` | 10 | 验证通过后可改密码的分钟数 |
-| 会话 | `session.enabled` | `false` | 短期自动登录 |
+| 会话 | `session.enabled` | `true` | 短期自动登录 |
 | 会话 | `session.expire-minutes` | 30 | 会话有效期 |
 | 会话 | `session.bind-ip` | `true` | 会话绑 IP |
 | 会话 | `session.issue-on-register` | — | 注册后直接发会话 |
@@ -147,7 +147,7 @@ rememberRequestedServerDuringAuth: true
 
 | 键 | 默认 | 说明 |
 | --- | --- | --- |
-| `stripUsernamePrefix` | `true` | 去掉基岩版名字前的 `.` 前缀，避免和 Java 号重名 |
+| `stripUsernamePrefix` | `true` | 去掉基岩版名字前的 Floodgate 前缀（`username-prefix`，默认 `BE_`）；设为 `false` 则保留前缀，新档案才会生效 |
 | `passFloodgateUuidToProfileResolve` | `true` | 透传 Floodgate UUID |
 
 ## safe.conf
