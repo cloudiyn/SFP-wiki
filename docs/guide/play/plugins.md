@@ -24,6 +24,10 @@ sidebar_label: 插件指南
 | **QLInstruments**（乾隆乐器） | 用乐器演奏、写曲谱、多人合奏 | `/qli` | 不需要（要接受资源包） |
 | **KaleidoscopeCookery**（森罗厨房） | 查看食谱、用自定义厨具做菜 | `/kcrecipe` | 不需要（要接受资源包） |
 | **KaleidoscopeTavern**（森罗酒馆） | 种葡萄、榨汁、酿酒、接酒、调鸡尾酒 | `/ktrecipe` | 不需要（要接受 CraftEngine 资源包） |
+| **CustomNameplates** | 自定义名牌与聊天气泡 | `/nameplates` / `/bubbles` | 不需要（要接受资源包） |
+| **MUZ** | 斗地主 / 麻将牌桌 | `/muz help` | 不需要（要接受 CraftEngine 资源包） |
+| **NewFish** | 自定义鱼类、钓鱼图鉴、鱼获品级 | `/newfish codex` | 不需要（要接受资源包） |
+| **FriendsWinePlugin** | 通透模式动画、玩偶与遥控器 | 潜行右键 / 玩偶 | 不需要（要接受资源包） |
 | **CarryYou** | 把玩家 / 生物抱起来、丢出去 | 潜行 + `F` | 不需要 |
 | **CloudMusicSync**（云听歌） | 全服同步听网易云、点歌 | `/music` | 需要 `cloudmusic_sync` Fabric mod |
 | **Simple Voice Chat** | 近距离语音、语音分组 | 客户端语音键 | 需要 Simple Voice Chat mod |
@@ -189,6 +193,50 @@ sidebar_label: 插件指南
 :::
 
 `/ktrecipe`（或 `/ktr`）打开配方主页，`/ktrecipe barrel` 查酒桶配方、`/ktrecipe tub` 查果盆配方；普通玩家靠右键就能走完整条链路，不需要记指令。
+
+## 九、名牌、气泡与更多玩法
+
+下面四个插件本服目前走插件自带默认配置，没有单独生成配置目录。
+
+### 名牌与气泡：CustomNameplates
+
+玩家命令（权限默认所有人都有）：
+
+| 命令 | 作用 |
+| --- | --- |
+| `/nameplates list` | 查看可用名牌 |
+| `/nameplates equip <名牌>` / `/nameplates unequip` | 装上 / 卸下名牌 |
+| `/nameplates preview` | 预览名牌 |
+| `/bubbles list` | 查看可用气泡 |
+| `/bubbles equip <气泡>` / `/bubbles unequip` | 装上 / 卸下聊天气泡 |
+| `/bubbles send` / `/bubbles see` | 发送 / 查看气泡 |
+
+名牌、背景、气泡、Boss 栏与图片模块开启，Action Bar 模块关闭。
+
+### 牌桌游戏：MUZ
+
+CraftEngine 家具牌桌，支持**斗地主**和内嵌**麻将**。摆好牌桌与椅子后坐上去加入，斗地主需要 **3 人**准备才能开局。
+
+| 命令 | 作用 |
+| --- | --- |
+| `/muz help` | 查看命令 |
+| `/muz list` | 列出当前牌桌 |
+| `/muz status` | 查看牌桌状态 |
+
+摆桌位置被方块挡住会播放警告音；移除牌桌、调试等 `muz.admin` 命令属于管理员功能。
+
+### 钓鱼扩展：NewFish
+
+在原版钓鱼上加了**自定义鱼种、钓鱼图鉴、鱼获品级与 7 种附魔**。默认分类权重是鱼 **85** / 垃圾 **10** / 宝藏 **5**；首次钓到新鱼会播报图鉴进度，也会记录「本服最大的鱼」。
+
+- `/newfish codex [玩家]` 查看钓鱼图鉴（没反应找腐竹确认权限）。
+- `/newfish give`、`/newfish enchant`、`/newfish assets`、`/newfish reload` 属于管理命令。
+
+### 通透模式：FriendsWinePlugin
+
+拿到「通透模式」物品后**潜行右键**播放动画，作用距离 **6 格**，冷却 **250 毫秒**。
+「朋友的酒玩偶」与「遥控器」可以放置、右击绑定后遥控，最多 **128 个**玩偶。
+`/tongtou` 是管理员命令，普通玩家不用碰。
 
 :::tip 东西丢了先别急着找腐竹
 先看 `/trashbin`（被扫走的物品），再用 `/back` 回死亡点或跨世界前的位置找。本服改名物品不会被扫，所以改名过的装备请直接回原地找。都不是的话，按[举报制度](/guide/features/report)带截图和时间找管理员查记录。
