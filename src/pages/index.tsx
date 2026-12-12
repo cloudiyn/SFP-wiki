@@ -26,11 +26,76 @@ type BoardGroup = {name: string; items: BoardItem[]};
 
 type BoardData = {ok: boolean; fetchedAt: string; groups: BoardGroup[]};
 
+const BOARD_CACHE_KEY = 'sfp-taskboard-cache';
+
+function formatBoardTime(iso?: string) {
+  if (!iso) {
+    return '';
+  }
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+  return new Date(date.getTime() + 8 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 16)
+    .replace('T', ' ');
+}
+
 function ProjectBoard() {
   const pluginData = useGlobalData()['sfp-project-board'] as
     | Record<string, BoardData>
     | undefined;
-  const data = pluginData?.default;
+  const [data, setData] = React.useState<BoardData | undefined>(pluginData?.default);
+
+  React.useEffect(() => {
+    let active = true;
+    const readCache = () => {
+      try {
+        const cached = window.localStorage.getItem(BOARD_CACHE_KEY);
+        if (!cached) {
+          return;
+        }
+        const parsed = JSON.parse(cached) as BoardData;
+        if (active && parsed && Array.isArray(parsed.groups)) {
+          setData(parsed);
+        }
+      } catch {
+        // 缓存损坏就忽略，继续用构建时的快照
+      }
+    };
+    const load = async () => {
+      try {
+        const response = await fetch('/taskboard.json', {cache: 'no-store'});
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const fresh = (await response.json()) as BoardData;
+        if (!fresh || !Array.isArray(fresh.groups)) {
+          throw new Error('bad taskboard data');
+        }
+        if (active) {
+          setData(fresh);
+          try {
+            window.localStorage.setItem(BOARD_CACHE_KEY, JSON.stringify(fresh));
+          } catch {
+            // 浏览器禁用本地存储时，只影响缓存，不影响显示
+          }
+        }
+      } catch {
+        // 读取失败时用上次成功的缓存；更早之前还有构建时快照兜底
+        readCache();
+      }
+    };
+    readCache();
+    void load();
+    const timer = window.setInterval(load, 5 * 60 * 1000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, []);
+
   const groups = data?.groups ?? [];
   const hasItems = groups.some((group) => group.items.length > 0);
 
@@ -43,8 +108,13 @@ function ProjectBoard() {
               腐竹正在做什么
             </h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              下面是任务板上的公开事项，每次发布 wiki 时抓取一次。想看最新进度，点右边的链接。
+              下面是任务板上的公开事项，服务器定时抓取，页面开着时也会刷新。想看最新进度，点右边的链接。
             </p>
+            {data?.fetchedAt && (
+              <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
+                数据更新于 {formatBoardTime(data.fetchedAt)}（北京时间）
+              </p>
+            )}
           </div>
           <a
             href="https://planboard.starfallplain.cn/"

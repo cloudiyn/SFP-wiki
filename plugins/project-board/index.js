@@ -18,7 +18,7 @@ function extractJson(html, id) {
 
 function columnValue(node, columnId) {
   const entry = (node.memexProjectColumnValues || []).find(
-    (value) => value.memexProjectColumnId === columnId,
+    (value) => String(value.memexProjectColumnId) === String(columnId),
   );
   return entry ? entry.value : null;
 }
