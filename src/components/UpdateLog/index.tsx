@@ -1,7 +1,10 @@
 import React from 'react';
 
-const MANIFEST_URL =
-  'https://raw.githubusercontent.com/Starfallplain/starfallplain-updatelog/main/dist/manifest.json';
+// raw 分支地址会被 GitHub CDN 缓存较久，manifest 走公开 contents API（无需令牌，带 CORS）
+const MANIFEST_API_URL =
+  'https://api.github.com/repos/Starfallplain/starfallplain-updatelog/contents/dist/manifest.json?ref=dist';
+const MANIFEST_RAW_URL =
+  'https://raw.githubusercontent.com/Starfallplain/starfallplain-updatelog/refs/heads/dist/dist/manifest.json';
 const CHANGELOG_URL =
   'https://raw.githubusercontent.com/Starfallplain/starfallplain-updatelog/{commit}/dist/changelog.json';
 const CACHE_KEY = 'sfp-updatelog-cache';
@@ -141,8 +144,24 @@ export default function UpdateLogCard() {
     }
     inFlight.current = true;
     try {
-      const manifestText = await fetchText(MANIFEST_URL);
-      const manifest = JSON.parse(manifestText) as Manifest;
+      let manifest: Manifest;
+      try {
+        const response = JSON.parse(await fetchText(MANIFEST_API_URL)) as {
+          content?: string;
+        };
+        if (!response.content) {
+          throw new Error('manifest api missing content');
+        }
+        manifest = JSON.parse(
+          new TextDecoder().decode(
+            Uint8Array.from(atob(response.content.replace(/\s/g, '')), (char) =>
+              char.charCodeAt(0),
+            ),
+          ),
+        ) as Manifest;
+      } catch {
+        manifest = JSON.parse(await fetchText(MANIFEST_RAW_URL)) as Manifest;
+      }
       const previous = stateRef.current;
       if (!manifest.sha256 || manifest.sha256 === previous.sha256) {
         return;
