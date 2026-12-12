@@ -5,6 +5,7 @@ const sidebars: SidebarsConfig = {
   guideSidebar: [
     'intro',
     'rules',
+    'feedback',
     {
       type: 'category',
       label: '游玩前看我',

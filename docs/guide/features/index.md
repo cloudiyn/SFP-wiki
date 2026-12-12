@@ -25,11 +25,15 @@ sidebar_label: 总览
 
 [了解详情 →](/guide/features/decision)
 
+想提新功能或玩法改动，到[问题反馈与建议](/guide/feedback)填写「新功能想法/建议」。
+
 ## 举报制度
 
 你可以向任意在线管理员举报其他玩家的违规行为，或者 QQ 私信腐竹，我们**一定会受理**并按照[处罚标准](/guide/rules#七违规处罚标准)判罚。
 
 [了解详情 →](/guide/features/report)
+
+游戏本身的问题（报错、东西丢了、数据不对）请用[问题反馈与建议](/guide/feedback)提交 Bug 反馈。
 
 ---
 

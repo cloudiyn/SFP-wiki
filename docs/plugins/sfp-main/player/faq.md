@@ -90,4 +90,4 @@ sidebar_label: 常见问题
 
 ---
 
-还有解决不了的问题，带上**截图 + 出现时间**找在线管理员，或按[举报制度](/guide/features/report)的渠道反馈。
+还有解决不了的问题，带上**截图 + 出现时间**，按[问题反馈与建议](/guide/feedback)提交 Bug 反馈；涉及违规举报走[举报制度](/guide/features/report)。

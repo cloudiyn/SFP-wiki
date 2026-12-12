@@ -50,6 +50,8 @@ const config: Config = {
 
   plugins: [
     './plugins/postcss-tailwindcss-loader',
+    // 构建时抓取公开任务板，首页读取全局数据显示（任务板本身禁止 iframe 嵌入）
+    './plugins/project-board',
     ...extraDocsPlugins.map((options) => ['@docusaurus/plugin-content-docs', options]),
     // 旧的 /mod 路由已并入 /practical，保留重定向避免收藏与外链失效
     [

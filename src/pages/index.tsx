@@ -2,6 +2,7 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import useGlobalData from '@docusaurus/useGlobalData';
 import Layout from '@theme/Layout';
 
 type Section = {
@@ -13,6 +14,97 @@ type Section = {
   accent: string;
   links: {label: string; to: string}[];
 };
+
+type BoardItem = {
+  title: string;
+  url?: string;
+  assignees: string[];
+  priority?: string | null;
+};
+
+type BoardGroup = {name: string; items: BoardItem[]};
+
+type BoardData = {ok: boolean; fetchedAt: string; groups: BoardGroup[]};
+
+function ProjectBoard() {
+  const pluginData = useGlobalData()['sfp-project-board'] as
+    | Record<string, BoardData>
+    | undefined;
+  const data = pluginData?.default;
+  const groups = data?.groups ?? [];
+  const hasItems = groups.some((group) => group.items.length > 0);
+
+  return (
+    <section className="mx-auto max-w-6xl px-6 pb-16">
+      <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+              腐竹正在做什么
+            </h2>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+              下面是任务板上的公开事项，每次发布 wiki 时抓取一次。想看最新进度，点右边的链接。
+            </p>
+          </div>
+          <a
+            href="https://planboard.starfallplain.cn/"
+            className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700! transition hover:border-blue-400 hover:bg-blue-100 hover:no-underline! dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-300!"
+            target="_blank"
+            rel="noopener noreferrer">
+            查看完整任务板
+            <span aria-hidden>↗</span>
+          </a>
+        </div>
+
+        {hasItems ? (
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {groups.map((group) => (
+              <div
+                key={group.name}
+                className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/50">
+                <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-200">
+                  {group.name}
+                  <span className="rounded-full bg-slate-200 px-2 py-0.5 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                    {group.items.length}
+                  </span>
+                </h3>
+                <ul className="mt-3 space-y-3">
+                  {group.items.map((item) => (
+                    <li key={item.title} className="text-sm leading-snug">
+                      {item.url ? (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-blue-700! hover:no-underline! dark:text-blue-400!">
+                          {item.title}
+                        </a>
+                      ) : (
+                        <span className="font-medium text-slate-800 dark:text-slate-200">
+                          {item.title}
+                        </span>
+                      )}
+                      {(item.assignees.length > 0 || item.priority) && (
+                        <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                          {item.assignees.length > 0 && <span>负责人：{item.assignees.join('、')}</span>}
+                          {item.priority && <span>优先级：{item.priority}</span>}
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-6 rounded-xl border border-dashed border-slate-300 p-5 text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+            任务板暂时没有可显示的事项，点「查看完整任务板」看最新进度。
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
 
 const sections: Section[] = [
   {
@@ -182,6 +274,8 @@ export default function Home(): React.ReactElement {
             </div>
           </div>
         </section>
+
+        <ProjectBoard />
 
         <section className="mx-auto max-w-6xl px-6 pb-16">
           <div className="grid gap-6 lg:grid-cols-3">
