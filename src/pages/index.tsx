@@ -4,6 +4,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useGlobalData from '@docusaurus/useGlobalData';
 import Layout from '@theme/Layout';
+import UpdateLogCard from '../components/UpdateLog';
 
 type Section = {
   title: string;
@@ -285,64 +286,67 @@ export default function Home(): React.ReactElement {
           </div>
         </section>
 
-        <section className="mx-auto max-w-4xl px-6 pt-6 pb-10">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-7 sm:p-8 dark:border-slate-800 dark:bg-slate-950/60">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
-                必读 · 进服前
-              </span>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-                两分钟进服
-              </h2>
-              <p className="mt-3 text-slate-600 dark:text-slate-300">
-                服务器地址不放在首页，先把下面三件事做完。尤其是第一条 ——
-                <Link to="/guide/rules" className="font-semibold text-red-600! hover:no-underline! dark:text-red-400!">
-                  读完守则再进服
-                </Link>
-                ，大多数处罚都是没读守则踩出来的。
-              </p>
-              <ol className="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-400">
-                <li className="flex gap-3">
-                  <span className="mt-0.5 text-red-600 dark:text-red-400">①</span>
-                  <span>
-                    读完
-                    <Link to="/guide/rules" className="font-medium text-blue-600! hover:no-underline! dark:text-blue-400!">
-                      玩家游玩守则
-                    </Link>
-                    ：辱骂刷屏、开挂偷家、资源垄断都在里面
-                  </span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="mt-0.5 text-red-600 dark:text-red-400">②</span>
-                  <span>
-                    选一种
-                    <Link to="/guide/play/login" className="font-medium text-blue-600! hover:no-underline! dark:text-blue-400!">
-                      登录方式
-                    </Link>
-                    （离线 / 正版 / LittleSkin），第一次进服设置二次密码
-                  </span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="mt-0.5 text-red-600 dark:text-red-400">③</span>
-                  <span>
-                    到
-                    <Link to="/guide/play/join" className="font-medium text-blue-600! hover:no-underline! dark:text-blue-400!">
-                      进服地址
-                    </Link>
-                    页拿地址，主线路卡顿就换备用线路
-                  </span>
-                </li>
-              </ol>
-              <div className="mt-8">
-                <Link
-                  to="/guide/rules"
-                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white! shadow-md shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700 hover:no-underline!">
-                  先读玩家游玩守则
-                  <span aria-hidden>→</span>
-                </Link>
+        <section className="mx-auto max-w-6xl px-6 pt-6 pb-10">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-7 sm:p-8 dark:border-slate-800 dark:bg-slate-950/60">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+                  必读 · 进服前
+                </span>
+                <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                  两分钟进服
+                </h2>
+                <p className="mt-3 text-slate-600 dark:text-slate-300">
+                  服务器地址不放在首页，先把下面三件事做完。尤其是第一条 ——
+                  <Link to="/guide/rules" className="font-semibold text-red-600! hover:no-underline! dark:text-red-400!">
+                    读完守则再进服
+                  </Link>
+                  ，大多数处罚都是没读守则踩出来的。
+                </p>
+                <ol className="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-400">
+                  <li className="flex gap-3">
+                    <span className="mt-0.5 text-red-600 dark:text-red-400">①</span>
+                    <span>
+                      读完
+                      <Link to="/guide/rules" className="font-medium text-blue-600! hover:no-underline! dark:text-blue-400!">
+                        玩家游玩守则
+                      </Link>
+                      ：辱骂刷屏、开挂偷家、资源垄断都在里面
+                    </span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="mt-0.5 text-red-600 dark:text-red-400">②</span>
+                    <span>
+                      选一种
+                      <Link to="/guide/play/login" className="font-medium text-blue-600! hover:no-underline! dark:text-blue-400!">
+                        登录方式
+                      </Link>
+                      （离线 / 正版 / LittleSkin），第一次进服设置二次密码
+                    </span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="mt-0.5 text-red-600 dark:text-red-400">③</span>
+                    <span>
+                      到
+                      <Link to="/guide/play/join" className="font-medium text-blue-600! hover:no-underline! dark:text-blue-400!">
+                        进服地址
+                      </Link>
+                      页拿地址，主线路卡顿就换备用线路
+                    </span>
+                  </li>
+                </ol>
+                <div className="mt-8">
+                  <Link
+                    to="/guide/rules"
+                    className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white! shadow-md shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700 hover:no-underline!">
+                    先读玩家游玩守则
+                    <span aria-hidden>→</span>
+                  </Link>
+                </div>
               </div>
             </div>
+            <UpdateLogCard />
           </div>
         </section>
 
