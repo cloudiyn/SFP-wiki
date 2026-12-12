@@ -107,9 +107,6 @@ function ProjectBoard() {
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
               腐竹正在做什么
             </h2>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              下面是任务板上的公开事项，服务器定时抓取，页面开着时也会刷新。想看最新进度，点右边的链接。
-            </p>
             {data?.fetchedAt && (
               <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
                 数据更新于 {formatBoardTime(data.fetchedAt)}（北京时间）
@@ -127,7 +124,9 @@ function ProjectBoard() {
         </div>
 
         {hasItems ? (
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            className="mt-6 grid gap-4"
+            style={{gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))'}}>
             {groups.map((group) => (
               <div
                 key={group.name}
@@ -138,7 +137,9 @@ function ProjectBoard() {
                     {group.items.length}
                   </span>
                 </h3>
-                <ul className="mt-3 space-y-3">
+                <ul
+                  className="mt-3 grid gap-x-6 gap-y-3"
+                  style={{gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))'}}>
                   {group.items.map((item) => (
                     <li key={item.title} className="text-sm leading-snug">
                       {item.url ? (
